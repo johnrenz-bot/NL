@@ -1,0 +1,331 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home (Mobile) — NathLee Creative Universe</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c91d56e0606adbae===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#090B0A',
+        'on-background': '#FFFFFF',
+        'surface': '#101310',
+        'on-surface': '#FFFFFF',
+        'surface-charcoal': '#202321',
+        'on-surface-charcoal': '#FFFFFF',
+        'surface-container-low': '#141816',
+        'surface-container': '#1B201D',
+        'surface-container-high': '#252B27',
+        'on-surface-variant': '#A5AAA6',
+        'light-background': '#F7F7F3',
+        'light-on-background': '#171D18',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#171D18',
+        'light-surface-sage': '#E5EBE2',
+        'light-on-surface-sage': '#173D2C',
+        'light-surface-container': '#EFF2ED',
+        'light-on-surface-variant': '#555E56',
+        'light-outline': '#CBD4C8',
+        'light-outline-variant': '#E5EBE2',
+        'light-accent-text': '#9E3E68',
+        'primary': '#173D2C',
+        'on-primary': '#FFFFFF',
+        'emerald': '#20543B',
+        'on-emerald': '#FFFFFF',
+        'secondary': '#789477',
+        'on-secondary': '#090B0A',
+        'accent': '#F3A6C7',
+        'on-accent': '#090B0A',
+        'accent-dusty': '#D986AC',
+        'on-accent-dusty': '#090B0A',
+        'outline': '#343D37',
+        'outline-variant': '#222824',
+        'success': '#20543B',
+        'on-success': '#FFFFFF',
+        'warning': '#D986AC',
+        'on-warning': '#090B0A',
+        'error': '#E57373',
+        'on-error': '#090B0A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '88px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Barlow Condensed"', 'sans-serif'],
+        'headline': ['"Barlow Condensed"', 'sans-serif'],
+        'editorial': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['76px', { lineHeight: '72px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['42px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-md': ['48px', { lineHeight: '48px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-md-mobile': ['30px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'editorial-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '260ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script>
+    (function() {
+      try {
+        var saved = localStorage.getItem('nathlee_theme') || 'dark';
+        var isDark = saved === 'dark' || (saved === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', isDark);
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    html.dark .atmosphere-canvas {
+      background-color: #090B0A;
+      background-image:
+        radial-gradient(ellipse 90% 45% at 20% 10%, rgba(23, 61, 44, 0.55) 0%, transparent 65%),
+        radial-gradient(ellipse 70% 40% at 85% 45%, rgba(32, 84, 59, 0.32) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 35% at 50% 80%, rgba(243, 166, 199, 0.06) 0%, transparent 60%);
+    }
+    html:not(.dark) .atmosphere-canvas {
+      background-color: #F7F7F3;
+      background-image:
+        radial-gradient(ellipse 90% 45% at 20% 10%, rgba(229, 235, 226, 0.85) 0%, transparent 65%),
+        radial-gradient(ellipse 70% 40% at 85% 45%, rgba(243, 166, 199, 0.14) 0%, transparent 60%);
+    }
+  </style>
+</head>
+<body class="atmosphere-canvas text-light-on-background dark:text-on-background font-body min-h-screen flex flex-col antialiased transition-colors duration-state-change">
+
+  <!-- Dual-Theme Mobile Header -->
+  <header class="sticky top-0 z-40 bg-light-surface/85 dark:bg-background/80 backdrop-blur-md border-b border-light-outline-variant dark:border-outline-variant px-4 h-14 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2.5">
+      <button type="button" onclick="toggleMobileMenu()" aria-label="Open navigation menu" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface dark:text-on-surface hover:bg-light-surface-container dark:hover:bg-surface-charcoal">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+      </button>
+      <a href="#home" class="px-2.5 py-0.5 bg-primary text-on-primary font-display text-headline-md uppercase tracking-wider" data-design-text-token="headline-md">NATHLEE</a>
+    </div>
+    <div class="flex items-center gap-2">
+      <div role="group" aria-label="Theme mode" class="inline-flex items-center rounded-full border border-light-outline dark:border-outline bg-light-surface-container dark:bg-surface-container-low p-0.5">
+        <button type="button" onclick='setTheme("dark")' data-theme-btn="dark" aria-label="Dark mode" class="px-1.5 py-1 rounded-full font-label text-label-sm transition-colors"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">dark_mode</span></button>
+        <button type="button" onclick='setTheme("light")' data-theme-btn="light" aria-label="Light mode" class="px-1.5 py-1 rounded-full font-label text-label-sm transition-colors"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">light_mode</span></button>
+      </div>
+      <a href="#profile" aria-label="User Profile" class="w-9 h-9 rounded-full border border-light-outline dark:border-outline overflow-hidden">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrB52tAoPw936gQXJYFb3ahntiombGbQJDZ90zZK_oTuDQZG0w3DvCztqR_ttIkP1tRS98rJBD5ASVtUm_AiAhDxoVrS2YfFJMmiQH2GZTZW2zvo1Y7wgDaD5FmU7-ELoT77QsjGbIFNfNeH_vl2bMZWC94DAjVzCLkoaCE68q1INzHww_EVwoUAGpY4GvDLfnjzvDI3RoRi7_2SI8rUf-7zB6T291_7TyTzJ-24YUpvdu_NwLCSwKes6aFDC-0" alt="Profile" class="w-full h-full object-cover" data-stitch-original-src="60ab0f6bcd819572===../../images/photocard_creator_1.jpg">
+      </a>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <nav id="mobile-drawer" hidden aria-label="Mobile menu" class="fixed inset-0 z-50 atmosphere-canvas text-light-on-background dark:text-on-background flex flex-col p-6 gap-4">
+    <div class="flex items-center justify-between border-b border-light-outline-variant dark:border-outline-variant pb-4">
+      <span class="font-display text-headline-md text-light-on-surface dark:text-on-surface uppercase" data-design-text-token="headline-md">NATHLEE UNIVERSE</span>
+      <button type="button" onclick="toggleMobileMenu()" aria-label="Close navigation menu" class="w-9 h-9 rounded-full bg-light-surface-container dark:bg-surface-charcoal border border-light-outline dark:border-outline text-light-on-surface dark:text-on-surface flex items-center justify-center">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <div class="flex flex-col gap-3 font-display text-headline-md uppercase">
+      <a href="#home" class="text-light-accent-text dark:text-accent py-1" data-design-text-token="headline-md">Home</a>
+      <a href="#discover" class="text-light-on-surface dark:text-on-surface py-1" data-design-text-token="headline-md">Discover</a>
+      <a href="#creators" class="text-light-on-surface dark:text-on-surface py-1" data-design-text-token="headline-md">Creators</a>
+      <a href="#stories" class="text-light-on-surface dark:text-on-surface py-1" data-design-text-token="headline-md">Stories</a>
+      <a href="#edits" class="text-light-on-surface dark:text-on-surface py-1" data-design-text-token="headline-md">Edits</a>
+      <a href="#art" class="text-light-on-surface dark:text-on-surface py-1" data-design-text-token="headline-md">Art &amp; Design</a>
+      <a href="#collections" class="text-light-on-surface dark:text-on-surface py-1" data-design-text-token="headline-md">Collections</a>
+      <a href="#community" class="text-light-on-surface dark:text-on-surface py-1" data-design-text-token="headline-md">Community</a>
+      <a href="#about" class="text-light-on-surface dark:text-on-surface py-1" data-design-text-token="headline-md">About</a>
+    </div>
+  </nav>
+
+  <main class="flex-1 pb-24">
+    <!-- Hero -->
+    <section class="px-4 py-8 border-b border-outline-variant flex flex-col gap-5">
+      <div class="flex items-center justify-between">
+        <span class="px-3 py-0.5 rounded-full bg-primary/80 border border-secondary/40 text-on-primary font-label text-label-sm uppercase" data-design-text-token="label-sm">NATHLEE UNIVERSE</span>
+        <span class="font-label text-label-sm text-accent uppercase" data-design-text-token="label-sm">VOL. 04</span>
+      </div>
+      <h1 class="font-display text-display-lg-mobile text-on-surface uppercase" data-design-text-token="display-lg-mobile">
+        WHERE FANDOM MEETS CREATIVITY.
+      </h1>
+      <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+        A creative universe for writers, editors, artists, and everyone who makes the fandom unforgettable.
+      </p>
+      <div class="aspect-[16/9] rounded-xl overflow-hidden border border-outline bg-surface-container-low">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrC7dXrimsIlCQedNSfPhNzaJYuuK9GjfSKF-bOGNBVnbwN05yAmAqvByrgT_RBDFVzmSWb8IK2so1VRfnveW4in6UjFymcHTZMrHG8fCDE7RBRA8-is4-EPcTtXYgcHOB-Xp6nSB26ynH3WPALkYVGHVdrF3VElBQGccRQJx7kk4nD6_E9ufK7htstrdEz2Bkn0AI9BJwA-oakrrv45qrU669DG3T0gKNVqJZS_1lfyEB0pbAGmZkg37m86S8E" alt="NathLee Creative Universe campaign collage" class="w-full h-full object-cover" data-stitch-original-src="80d6ee75fdda85eb===../../images/kpop_hero_campaign.jpg">
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <a href="#discover" class="flex-1 inline-flex items-center justify-center h-11 px-4 rounded-full bg-primary text-on-primary font-label text-label-md uppercase whitespace-nowrap" data-design-text-token="label-md">Explore Universe</a>
+        <a href="#creators" class="flex-1 inline-flex items-center justify-center h-11 px-4 rounded-full bg-surface-charcoal text-accent border border-accent/50 font-label text-label-md uppercase whitespace-nowrap" data-design-text-token="label-md">Meet Creators</a>
+      </div>
+    </section>
+
+    <!-- 01 Featured -->
+    <section class="px-4 py-6 flex flex-col gap-4 border-b border-outline-variant">
+      <h2 class="font-display text-display-md-mobile text-on-surface uppercase" data-design-text-token="display-md-mobile">01 — FEATURED CREATIONS</h2>
+      <article class="bg-surface-charcoal/50 rounded-xl border border-outline overflow-hidden">
+        <div class="aspect-[16/9] relative">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBoTOoCw_h_kT9swcDjgS9wBmiDdgY9z0RFryUr9rKwLxT-YCrYx3biMio55ffFPZxJ8XX6Q-9Ot1CIFfQZliqv1D9X8CtL3scP-YbvOHwJLu_gnKmDLFxa8gIhDzyA5K9akoy5LcUDlPNcwINlAqlXteh17VWyce5AdfRoYUuaquNyDRKtVRt4-WayHJVCPvbJEdljL-UJlc9MPFeCI1RLtziHK_HlMuTkBX_uLEdpadCRo0Eoa1cGAveQkg" alt="Concrete &amp; Chrome Album Zine" class="w-full h-full object-cover" data-stitch-original-src="cf753fe15bd6f7f5===../../images/hiphop_album_cover.jpg">
+          <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-background/80 text-accent font-label text-label-sm uppercase" data-design-text-token="label-sm">ALBUM PACK</span>
+        </div>
+        <div class="p-4">
+          <h3 class="font-display text-headline-md text-on-surface uppercase" data-design-text-token="headline-md">Concrete &amp; Chrome Zine</h3>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">by @tala_type · X / Behance</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- 02 Trending Chart -->
+    <section class="px-4 py-6 flex flex-col gap-4 border-b border-outline-variant">
+      <h2 class="font-display text-display-md-mobile text-on-surface uppercase" data-design-text-token="display-md-mobile">02 — TRENDING NOW</h2>
+      <div class="flex flex-col divide-y divide-outline-variant">
+        <div class="py-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="font-display text-headline-lg text-accent tabular-nums" data-design-text-token="headline-lg">01</span>
+            <div>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Neon Halftone Concept</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">@haru_brushes · Fan Art</p>
+            </div>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums" data-design-text-token="label-sm">+240%</span>
+        </div>
+        <div class="py-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="font-display text-headline-lg text-secondary tabular-nums" data-design-text-token="headline-lg">02</span>
+            <div>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Manila Tour Polaroid Diary</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">@celine_lens · Photo</p>
+            </div>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-surface-charcoal border border-outline text-on-surface-variant font-label text-label-sm tabular-nums" data-design-text-token="label-sm">1.4K</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Artist Spotlight -->
+    <section class="px-4 py-6 flex flex-col gap-4">
+      <h2 class="font-display text-display-md-mobile text-on-surface uppercase" data-design-text-token="display-md-mobile">03 — CREATOR SPOTLIGHT</h2>
+      <div class="grid grid-cols-2 gap-3">
+        <a href="#creators" class="rounded-xl overflow-hidden border border-outline relative">
+          <div class="aspect-[3/4] relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB52tAoPw936gQXJYFb3ahntiombGbQJDZ90zZK_oTuDQZG0w3DvCztqR_ttIkP1tRS98rJBD5ASVtUm_AiAhDxoVrS2YfFJMmiQH2GZTZW2zvo1Y7wgDaD5FmU7-ELoT77QsjGbIFNfNeH_vl2bMZWC94DAjVzCLkoaCE68q1INzHww_EVwoUAGpY4GvDLfnjzvDI3RoRi7_2SI8rUf-7zB6T291_7TyTzJ-24YUpvdu_NwLCSwKes6aFDC-0" alt="Tala Mendoza" class="w-full h-full object-cover" data-stitch-original-src="60ab0f6bcd819572===../../images/photocard_creator_1.jpg">
+            <div class="absolute inset-0 bg-gradient-to-t from-background/95 via-background/65 to-transparent"></div>
+            <div class="absolute bottom-2.5 left-2.5 right-2.5">
+              <span class="font-label text-label-sm text-accent uppercase block" data-design-text-token="label-sm">DESIGNER</span>
+              <h3 class="font-display text-headline-md text-on-surface uppercase" data-design-text-token="headline-md">Tala Mendoza</h3>
+            </div>
+          </div>
+        </a>
+        <a href="#creators" class="rounded-xl overflow-hidden border border-outline relative">
+          <div class="aspect-[3/4] relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA9gUeW2WfPAk_EIUF73QKBqxKUAo58qbW6S9dlf5mQgdMcKBmdt-C85LPw0RgcUUnzNDcB2BJc1alRip4n1r5HkzbWS_BxCORWwf1nmCgEdA991JjksK_7PCdwU0qVDp8JSSl8t93SBMGT_POkKlRy8nBVC3auOPVX69DpATzlBBCx1nC-iDw13jQZ4rcpB2RPJ8dBlBmr3pPnYvrksnweITiyiYTCo-R3PGq6tn3gckBEKPJOI2BnnUNOQ55O" alt="Mikaela Santos" class="w-full h-full object-cover" data-stitch-original-src="9f84df28cf51a3be===../../images/photocard_creator_2.jpg">
+            <div class="absolute inset-0 bg-gradient-to-t from-background/95 via-background/65 to-transparent"></div>
+            <div class="absolute bottom-2.5 left-2.5 right-2.5">
+              <span class="font-label text-label-sm text-secondary uppercase block" data-design-text-token="label-sm">EDITOR</span>
+              <h3 class="font-display text-headline-md text-on-surface uppercase" data-design-text-token="headline-md">Mikaela Santos</h3>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Translucent Mobile Bottom Navigation -->
+  <nav aria-label="Bottom navigation" class="fixed bottom-0 inset-x-0 z-40 bg-light-surface/90 dark:bg-background/85 backdrop-blur-md border-t border-light-outline-variant dark:border-outline-variant h-16 px-2 flex items-center justify-around">
+    <a href="#home" aria-current="page" class="flex flex-col items-center gap-0.5 text-light-accent-text dark:text-accent">
+      <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+      <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Home</span>
+    </a>
+    <a href="#discover" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant dark:text-on-surface-variant">
+      <span class="material-symbols-outlined text-[22px]" aria-hidden="true">explore</span>
+      <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Discover</span>
+    </a>
+    <a href="#creators" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant dark:text-on-surface-variant">
+      <span class="material-symbols-outlined text-[22px]" aria-hidden="true">style</span>
+      <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Creators</span>
+    </a>
+    <a href="#submit" class="flex flex-col items-center gap-0.5 text-primary dark:text-secondary">
+      <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add_circle</span>
+      <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Submit</span>
+    </a>
+    <a href="#shelf" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant dark:text-on-surface-variant">
+      <span class="material-symbols-outlined text-[22px]" aria-hidden="true">bookmarks</span>
+      <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Shelf</span>
+    </a>
+  </nav>
+
+  <script>
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobile-drawer');
+      drawer.hidden = !drawer.hidden;
+    }
+    function applyThemeButtons(mode) {
+      document.querySelectorAll('[data-theme-btn]').forEach(function(btn) {
+        var active = btn.getAttribute('data-theme-btn') === mode;
+        btn.className = active
+          ? 'px-2 py-1 rounded-full font-label text-label-sm bg-primary text-on-primary transition-colors'
+          : 'px-2 py-1 rounded-full font-label text-label-sm text-light-on-surface-variant dark:text-on-surface-variant hover:text-light-on-surface dark:hover:text-on-surface transition-colors';
+      });
+    }
+    function setTheme(mode) {
+      try { localStorage.setItem('nathlee_theme', mode); } catch (e) {}
+      var isDark = mode === 'dark' || (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('dark', isDark);
+      applyThemeButtons(mode);
+    }
+    (function() {
+      var saved = 'dark';
+      try { saved = localStorage.getItem('nathlee_theme') || 'dark'; } catch (e) {}
+      applyThemeButtons(saved);
+    })();
+  </script>
+
+
+</body></html>

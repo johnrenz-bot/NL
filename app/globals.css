@@ -1,0 +1,1590 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================
+   NATHLEE DESIGN SYSTEM — v4
+   Black (#0D0D0D) · Natural Green (#2F6B45 / #5E9E6F) · Pink (#F472B6)
+   Tokens first, utilities second, motion last.
+   ============================================================ */
+
+@theme inline {
+  --color-background: #0D0D0D;
+  --color-on-background: #FFFFFF;
+  --color-surface: #111111;
+  --color-on-surface: #FFFFFF;
+  --color-surface-charcoal: #181818;
+  --color-on-surface-charcoal: #FFFFFF;
+  --color-surface-container-low: #111111;
+  --color-surface-container: #181818;
+  --color-surface-container-high: #1F1F1F;
+  --color-surface-container-highest: #27272A;
+  --color-on-surface-variant: #A1A1AA;
+
+  --color-light-background: #FFFFFF;
+  --color-light-on-background: #0D0D0D;
+  --color-light-surface: #FFFFFF;
+  --color-light-on-surface: #0D0D0D;
+  --color-light-surface-sage: #F8F8F8;
+  --color-light-on-surface-sage: #0D0D0D;
+  --color-light-surface-container: #F8F8F8;
+  --color-light-surface-container-high: #F1F1F1;
+  --color-light-on-surface-variant: #71717A;
+  --color-light-outline: #E4E4E7;
+  --color-light-outline-variant: #EFEFF1;
+  --color-light-accent-text: #BE185D;
+
+  /* Mode-aware shared tokens: light values in :root, dark values in html.dark */
+  --color-primary: var(--nl-primary);
+  --color-on-primary: var(--nl-on-primary);
+  --color-emerald: #2F6B45;
+  --color-on-emerald: #FFFFFF;
+  --color-secondary: var(--nl-secondary);
+  --color-on-secondary: var(--nl-on-secondary);
+  --color-accent: #F472B6;
+  --color-on-accent: #0D0D0D;
+  --color-accent-dusty: #F472B6;
+  --color-on-accent-dusty: #0D0D0D;
+
+  /* Meet Nath & Lee editorial palette */
+  --color-nath-mint: #5E9E6F;
+  --color-nath-pink: #F472B6;
+  --color-nath-ink: #0D0D0D;
+
+  --color-outline: #2A2A2E;
+  --color-outline-variant: #1F1F23;
+  --color-success: #5E9E6F;
+  --color-on-success: #0D0D0D;
+  --color-warning: #F472B6;
+  --color-on-warning: #0D0D0D;
+  --color-error: var(--nl-error);
+  --color-on-error: var(--nl-on-error);
+
+  --font-display: var(--font-barlow-condensed), "Barlow Condensed", sans-serif;
+  --font-headline: var(--font-barlow-condensed), "Barlow Condensed", sans-serif;
+  --font-editorial: var(--font-cormorant-garamond), "Cormorant Garamond", serif;
+  --font-title: var(--font-commissioner), "Commissioner", sans-serif;
+  --font-body: var(--font-commissioner), "Commissioner", sans-serif;
+  --font-label: var(--font-commissioner), "Commissioner", sans-serif;
+
+  --radius-xs: 0.5rem;
+  --radius-sm: 0.75rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.625rem;
+  --radius-2xl: 2rem;
+  --radius-3xl: 2.75rem;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 30px -18px rgba(0, 0, 0, 0.18);
+  --shadow-card-hover: 0 2px 6px rgba(0, 0, 0, 0.06), 0 24px 50px -24px rgba(0, 0, 0, 0.28);
+  --shadow-float: 0 20px 60px -28px rgba(0, 0, 0, 0.55);
+  --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@layer base {
+  :root {
+    --nl-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --nl-dur-fast: 150ms;
+    --nl-dur: 260ms;
+    --nl-dur-slow: 520ms;
+    --nl-header-height: 3.75rem;
+
+    /* Shared semantic accents — light mode */
+    --nl-green: #2F6B45;
+    --nl-green-soft: #5E9E6F;
+    --nl-pink: #F472B6;
+    --nl-black: #0D0D0D;
+
+    --nl-primary: #2F6B45;
+    --nl-on-primary: #FFFFFF;
+    --nl-secondary: #2F6B45;
+    --nl-on-secondary: #FFFFFF;
+    --nl-error: #DC2626;
+    --nl-on-error: #FFFFFF;
+    --nl-focus: #2F6B45;
+  }
+
+  html.dark {
+    /* Shared semantic accents — dark mode */
+    --nl-primary: #5E9E6F;
+    --nl-on-primary: #0D0D0D;
+    --nl-secondary: #5E9E6F;
+    --nl-on-secondary: #0D0D0D;
+    --nl-error: #F87171;
+    --nl-on-error: #0D0D0D;
+    --nl-focus: #5E9E6F;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6.5rem;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-commissioner), "Commissioner", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+    font-kerning: normal;
+  }
+
+  main h1,
+  main h2 {
+    animation: nl-type-arrive 560ms var(--nl-ease) both;
+  }
+
+  html:lang(ko) body,
+  html:lang(ko) .font-title,
+  html:lang(ko) .font-body,
+  html:lang(ko) .font-label {
+    font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", var(--font-commissioner), "Commissioner", sans-serif;
+  }
+
+  html:lang(ko) .font-display,
+  html:lang(ko) .font-headline,
+  html:lang(ko) .nathlee-page-title,
+  html:lang(ko) .nathlee-section-title {
+    font-family: var(--font-barlow-condensed), "Barlow Condensed", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    letter-spacing: -0.01em;
+    line-height: 1.08;
+    word-break: keep-all;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--nl-focus);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background-color: rgba(244, 114, 182, 0.28);
+    color: inherit;
+  }
+  html.dark ::selection {
+    background-color: rgba(94, 158, 111, 0.28);
+  }
+
+  ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.18);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.32);
+    background-clip: padding-box;
+  }
+  html.dark ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.16);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  html.dark ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+    background-clip: padding-box;
+  }
+
+  /* Temporary class applied during theme switches for a smooth cross-fade */
+  html.nl-theme-transition,
+  html.nl-theme-transition *,
+  html.nl-theme-transition *::before,
+  html.nl-theme-transition *::after {
+    transition:
+      background-color 300ms ease,
+      border-color 300ms ease,
+      color 300ms ease,
+      fill 300ms ease,
+      stroke 300ms ease,
+      box-shadow 300ms ease !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html.nl-theme-transition,
+    html.nl-theme-transition *,
+    html.nl-theme-transition *::before,
+    html.nl-theme-transition *::after {
+      transition: none !important;
+    }
+  }
+
+  @media (max-width: 767px) {
+    input,
+    select,
+    textarea {
+      font-size: 16px;
+    }
+  }
+}
+
+/* ------------------------------------------------------------
+   Atmospheric canvases — layered ambient light + paper grain
+   ------------------------------------------------------------ */
+
+html.dark .atmosphere-canvas {
+  background-color: #0A0A0A;
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 80% 46% at 8% -4%, rgba(94, 158, 111, 0.08) 0%, transparent 64%),
+    radial-gradient(ellipse 58% 38% at 92% 10%, rgba(244, 114, 182, 0.07) 0%, transparent 62%),
+    radial-gradient(ellipse 42% 30% at 74% 52%, rgba(244, 114, 182, 0.035) 0%, transparent 66%),
+    radial-gradient(ellipse 74% 44% at 12% 84%, rgba(94, 158, 111, 0.045) 0%, transparent 68%),
+    linear-gradient(180deg, #0A0A0A 0%, #0D0D0D 46%, #0A0A0A 100%);
+}
+
+html:not(.dark) .atmosphere-canvas {
+  background-color: #FFFFFF;
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.02'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 78% 44% at 6% -2%, rgba(94, 158, 111, 0.12) 0%, transparent 64%),
+    radial-gradient(ellipse 54% 38% at 94% 16%, rgba(244, 114, 182, 0.08) 0%, transparent 64%),
+    radial-gradient(ellipse 64% 40% at 16% 86%, rgba(94, 158, 111, 0.06) 0%, transparent 66%),
+    linear-gradient(180deg, #FFFFFF 0%, #FAFAFA 48%, #FFFFFF 100%);
+}
+
+/* ------------------------------------------------------------
+   Layout helpers
+   ------------------------------------------------------------ */
+
+.nathlee-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+@media (min-width: 640px) {
+  .nathlee-shell {
+    padding-inline: 1.5rem;
+  }
+}
+@media (min-width: 1280px) {
+  .nathlee-shell {
+    padding-inline: 2rem;
+  }
+}
+
+.nathlee-rule {
+  border-color: #EFEFF1;
+}
+html.dark .nathlee-rule {
+  border-color: #1F1F23;
+}
+
+/* ------------------------------------------------------------
+   Typography utilities
+   ------------------------------------------------------------ */
+
+.nathlee-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-commissioner), "Commissioner", sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: #BE185D;
+}
+html.dark .nathlee-eyebrow {
+  color: #F472B6;
+}
+.nathlee-eyebrow::before {
+  content: "";
+  width: 1.5rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.55;
+}
+
+.nathlee-page-title {
+  font-family: var(--font-barlow-condensed), "Barlow Condensed", sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.94;
+  text-wrap: balance;
+  color: #000000;
+  font-size: clamp(2.9rem, 7vw, 5rem);
+}
+html.dark .nathlee-page-title {
+  color: #FFFFFF;
+}
+
+.nathlee-section-title {
+  font-family: var(--font-barlow-condensed), "Barlow Condensed", sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.98;
+  text-wrap: balance;
+  color: #000000;
+  font-size: clamp(2rem, 4.4vw, 3rem);
+}
+html.dark .nathlee-section-title {
+  color: #FFFFFF;
+}
+
+.nathlee-lede {
+  color: #71717A;
+  line-height: 1.7;
+  font-size: 1rem;
+  max-width: 62ch;
+}
+html.dark .nathlee-lede {
+  color: #A1A1AA;
+}
+
+.nathlee-editorial {
+  font-family: var(--font-cormorant-garamond), "Cormorant Garamond", serif;
+  font-style: italic;
+  letter-spacing: -0.01em;
+}
+
+/* Shared editorial title finish: crisp display type with a barely-there print grain. */
+.nl-editorial-title {
+  color: transparent;
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.12'/%3E%3C/svg%3E"),
+    linear-gradient(112deg, #ffffff 4%, #f9e5f1 46%, #e4f3e8 82%, #ffffff 100%);
+  background-size: 110px 110px, 100% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 12px rgba(244, 114, 182, 0.1));
+}
+
+.nl-heading-enter {
+  animation: nl-type-arrive 560ms var(--nl-ease) both;
+}
+
+/* Artist names are a stable part of the NathLee identity on every page. */
+.nl-name-nath {
+  color: #2f6b45;
+  -webkit-text-fill-color: currentColor;
+}
+.nl-name-lee {
+  color: #be185d;
+  -webkit-text-fill-color: currentColor;
+}
+html.dark .nl-name-nath {
+  color: #5e9e6f;
+}
+html.dark .nl-name-lee {
+  color: #f472b6;
+}
+
+@keyframes nl-type-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(0.45rem);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.nl-cursor-glow {
+  --cursor-x: -100px;
+  --cursor-y: -100px;
+  position: fixed;
+  z-index: 80;
+  left: 0;
+  top: 0;
+  width: 7rem;
+  height: 7rem;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(calc(var(--cursor-x) - 50%), calc(var(--cursor-y) - 50%), 0);
+  background: radial-gradient(circle, rgba(244, 114, 182, 0.1), rgba(94, 158, 111, 0.055) 42%, transparent 72%);
+  filter: blur(9px);
+  transition: transform 120ms ease-out, opacity 220ms ease;
+  will-change: transform;
+}
+.nl-cursor-glow[data-visible="true"] {
+  opacity: 1;
+}
+
+/* ------------------------------------------------------------
+   Surfaces & cards
+   ------------------------------------------------------------ */
+
+.nathlee-card {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 248, 248, 0.92) 100%);
+  border: 1px solid #E4E4E7;
+  border-radius: 1.25rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 12px 30px -20px rgba(0, 0, 0, 0.18);
+  transition:
+    border-color var(--nl-dur) var(--nl-ease),
+    box-shadow var(--nl-dur) var(--nl-ease),
+    transform var(--nl-dur) var(--nl-ease),
+    background-color var(--nl-dur) ease;
+}
+
+html.dark .nathlee-card {
+  background:
+    linear-gradient(180deg, rgba(24, 24, 24, 0.8) 0%, rgba(17, 17, 17, 0.72) 100%);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.045),
+    0 18px 40px -26px rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.nathlee-card-hover:hover {
+  will-change: transform;
+  border-color: rgba(244, 114, 182, 0.5);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05), 0 22px 46px -24px rgba(244, 114, 182, 0.35);
+  transform: translateY(-3px);
+}
+html.dark .nathlee-card-hover:hover {
+  border-color: rgba(94, 158, 111, 0.42);
+  background:
+    linear-gradient(180deg, rgba(30, 30, 30, 0.9) 0%, rgba(20, 20, 20, 0.82) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 26px 54px -26px rgba(0, 0, 0, 0.92);
+}
+
+.nathlee-panel {
+  border: 1px solid rgba(228, 228, 231, 0.9);
+  background: rgba(255, 255, 255, 0.78);
+  border-radius: 1.5rem;
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 24px 60px -32px rgba(0, 0, 0, 0.18);
+}
+html.dark .nathlee-panel {
+  border-color: rgba(255, 255, 255, 0.08);
+  background: rgba(17, 17, 17, 0.72);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 28px 70px -34px rgba(0, 0, 0, 0.9);
+}
+
+.nathlee-media-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid rgba(228, 228, 231, 0.9);
+  background: #F1F1F1;
+  isolation: isolate;
+}
+html.dark .nathlee-media-frame {
+  border-color: rgba(255, 255, 255, 0.08);
+  background: #111111;
+}
+.nathlee-media-frame img {
+  transition: transform 700ms var(--nl-ease), filter 500ms ease;
+}
+.nathlee-media-frame:hover img {
+  transform: scale(1.035);
+}
+
+/* ------------------------------------------------------------
+   Buttons — tactile iOS-inspired states
+   ------------------------------------------------------------ */
+
+.nathlee-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  font-family: var(--font-commissioner), "Commissioner", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 220ms var(--nl-ease),
+    transform 140ms var(--nl-ease),
+    opacity 160ms ease;
+}
+.nathlee-btn:active:not(:disabled) {
+  transform: scale(0.965);
+}
+.nathlee-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.nathlee-btn:focus-visible {
+  outline: 2px solid var(--nl-focus);
+  outline-offset: 3px;
+}
+
+.nathlee-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid #2F6B45;
+  background: #2F6B45;
+  color: #FFFFFF;
+  font-family: var(--font-commissioner), "Commissioner", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 10px 24px -14px rgba(47, 107, 69, 0.55);
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    box-shadow 220ms var(--nl-ease),
+    transform 140ms var(--nl-ease),
+    opacity 160ms ease;
+}
+.nathlee-btn-primary:hover:not(:disabled) {
+  background: #F472B6;
+  border-color: #F472B6;
+  color: #0D0D0D;
+  box-shadow: 0 14px 28px -14px rgba(244, 114, 182, 0.6);
+}
+.nathlee-btn-primary:active:not(:disabled) {
+  transform: scale(0.965);
+}
+.nathlee-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.nathlee-btn-primary:focus-visible {
+  outline: 2px solid #F472B6;
+  outline-offset: 3px;
+}
+
+.nathlee-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid #F472B6;
+  background: #0D0D0D;
+  color: #FFFFFF;
+  font-family: var(--font-commissioner), "Commissioner", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition:
+    border-color 200ms ease,
+    color 200ms ease,
+    background-color 200ms ease,
+    box-shadow 220ms var(--nl-ease),
+    transform 140ms var(--nl-ease),
+    opacity 160ms ease;
+}
+.nathlee-btn-secondary:hover:not(:disabled) {
+  border-color: #F472B6;
+  color: #0D0D0D;
+  background: #F472B6;
+  box-shadow: 0 12px 26px -14px rgba(244, 114, 182, 0.55);
+}
+.nathlee-btn-secondary:active:not(:disabled) {
+  transform: scale(0.965);
+}
+.nathlee-btn-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+html.dark .nathlee-btn-secondary {
+  border-color: #F472B6;
+  background: #0D0D0D;
+  color: #FFFFFF;
+}
+html.dark .nathlee-btn-secondary:hover:not(:disabled) {
+  border-color: #F472B6;
+  color: #0D0D0D;
+  background: #F472B6;
+}
+
+.nathlee-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #0A0A0A;
+  font-family: var(--font-commissioner), "Commissioner", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, transform 140ms var(--nl-ease);
+}
+.nathlee-btn-ghost:hover:not(:disabled) {
+  background: rgba(94, 158, 111, 0.24);
+}
+.nathlee-btn-ghost:active:not(:disabled) {
+  transform: scale(0.965);
+}
+html.dark .nathlee-btn-ghost {
+  color: #FFFFFF;
+}
+html.dark .nathlee-btn-ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.nathlee-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  border: 1px solid #E4E4E7;
+  background: rgba(255, 255, 255, 0.86);
+  color: #0A0A0A;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    color 160ms ease,
+    transform 140ms var(--nl-ease);
+}
+.nathlee-btn-icon:hover:not(:disabled) {
+  border-color: rgba(190, 24, 93, 0.5);
+  color: #BE185D;
+  background: #FFFFFF;
+}
+.nathlee-btn-icon:active:not(:disabled) {
+  transform: scale(0.92);
+}
+html.dark .nathlee-btn-icon {
+  border-color: #2A2A2E;
+  background: rgba(24, 24, 24, 0.8);
+  color: #FFFFFF;
+}
+html.dark .nathlee-btn-icon:hover:not(:disabled) {
+  border-color: rgba(244, 114, 182, 0.55);
+  color: #F472B6;
+}
+
+.nathlee-btn.is-loading {
+  color: transparent !important;
+  pointer-events: none;
+}
+.nathlee-btn.is-loading::after,
+.nathlee-btn-primary.is-loading::after,
+.nathlee-btn-secondary.is-loading::after {
+  content: "";
+  position: absolute;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 9999px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  animation: nl-spin 700ms linear infinite;
+}
+.nathlee-btn-primary.is-loading::after {
+  color: #0A0A0A;
+}
+.nathlee-btn-secondary.is-loading::after {
+  color: #BE185D;
+}
+html.dark .nathlee-btn-secondary.is-loading::after {
+  color: #F472B6;
+}
+
+/* ------------------------------------------------------------
+   Chips, tabs, badges
+   ------------------------------------------------------------ */
+
+.nathlee-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 9999px;
+  border: 1px solid #E4E4E7;
+  background: rgba(255, 255, 255, 0.82);
+  color: #71717A;
+  padding: 0.375rem 0.75rem;
+  font-family: var(--font-commissioner), "Commissioner", sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+html.dark .nathlee-chip {
+  border-color: rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.05);
+  color: #A1A1AA;
+}
+
+.nathlee-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 9999px;
+  padding: 0.25rem 0.625rem;
+  font-family: var(--font-commissioner), "Commissioner", sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.nathlee-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  padding: 0.5rem 0.95rem;
+  font-family: var(--font-commissioner), "Commissioner", sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #71717A;
+  cursor: pointer;
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+.nathlee-tab:hover {
+  color: #000000;
+  background: rgba(94, 158, 111, 0.22);
+}
+html.dark .nathlee-tab {
+  color: #A1A1AA;
+}
+html.dark .nathlee-tab:hover {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* ------------------------------------------------------------
+   Forms
+   ------------------------------------------------------------ */
+
+.nathlee-input {
+  height: 2.875rem;
+  width: 100%;
+  border-radius: 0.875rem;
+  border: 1px solid #E4E4E7;
+  background-color: rgba(255, 255, 255, 0.94);
+  color: #000000;
+  padding-left: 0.9375rem;
+  padding-right: 0.9375rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.03);
+  transition:
+    border-color 180ms ease,
+    box-shadow 220ms var(--nl-ease),
+    background-color 180ms ease;
+}
+.nathlee-input::placeholder {
+  color: #71717A;
+}
+.nathlee-input:hover {
+  border-color: #D4D4D8;
+}
+.nathlee-input:focus {
+  outline: none;
+  border-color: #2F6B45;
+  background-color: #FFFFFF;
+  box-shadow: 0 0 0 4px rgba(94, 158, 111, 0.3);
+}
+.nathlee-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.nathlee-input[aria-invalid="true"] {
+  border-color: #DC2626;
+  box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.14);
+}
+html.dark .nathlee-input {
+  border-color: #2A2A2E;
+  background-color: rgba(17, 17, 17, 0.9);
+  color: #FFFFFF;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+html.dark .nathlee-input::placeholder {
+  color: #8B8B94;
+}
+html.dark .nathlee-input:hover {
+  border-color: #3F3F46;
+}
+html.dark .nathlee-input:focus {
+  border-color: #5E9E6F;
+  background-color: #111111;
+  box-shadow: 0 0 0 4px rgba(94, 158, 111, 0.2);
+}
+html.dark .nathlee-input[aria-invalid="true"] {
+  border-color: #F87171;
+  box-shadow: 0 0 0 4px rgba(248, 113, 113, 0.18);
+}
+
+select.nathlee-input {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2371717A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  cursor: pointer;
+}
+html.dark select.nathlee-input {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23A1A1AA' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+html.dark select option {
+  background-color: #111111;
+  color: #FFFFFF;
+}
+
+.nathlee-textarea {
+  width: 100%;
+  border-radius: 0.875rem;
+  border: 1px solid #E4E4E7;
+  background-color: rgba(255, 255, 255, 0.94);
+  color: #000000;
+  padding: 0.75rem 0.9375rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.03);
+  transition:
+    border-color 180ms ease,
+    box-shadow 220ms var(--nl-ease),
+    background-color 180ms ease;
+}
+.nathlee-textarea::placeholder {
+  color: #71717A;
+}
+.nathlee-textarea:focus {
+  outline: none;
+  border-color: #2F6B45;
+  background-color: #FFFFFF;
+  box-shadow: 0 0 0 4px rgba(94, 158, 111, 0.3);
+}
+html.dark .nathlee-textarea {
+  border-color: #2A2A2E;
+  background-color: rgba(17, 17, 17, 0.9);
+  color: #FFFFFF;
+}
+html.dark .nathlee-textarea::placeholder {
+  color: #8B8B94;
+}
+html.dark .nathlee-textarea:focus {
+  border-color: #5E9E6F;
+  background-color: #111111;
+  box-shadow: 0 0 0 4px rgba(94, 158, 111, 0.2);
+}
+
+.nathlee-field-label {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-family: var(--font-commissioner), "Commissioner", sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #71717A;
+}
+html.dark .nathlee-field-label {
+  color: #A1A1AA;
+}
+
+/* ------------------------------------------------------------
+   Modals & drawers
+   ------------------------------------------------------------ */
+
+.nathlee-modal-backdrop {
+  background-color: rgba(0, 0, 0, 0.68);
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+}
+
+.nathlee-modal-surface {
+  border-radius: 1.75rem;
+  border: 1px solid #EFEFF1;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.99) 0%, rgba(248, 248, 248, 0.99) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 40px 100px -32px rgba(0, 0, 0, 0.45);
+}
+html.dark .nathlee-modal-surface {
+  border-color: rgba(255, 255, 255, 0.1);
+  background:
+    linear-gradient(180deg, rgba(24, 24, 24, 0.99) 0%, rgba(12, 12, 12, 0.99) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 48px 120px -32px rgba(0, 0, 0, 0.9);
+}
+
+.nathlee-drawer-surface {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.99) 0%, rgba(248, 248, 248, 0.99) 100%);
+  border-left: 1px solid #EFEFF1;
+  box-shadow: -30px 0 80px -30px rgba(0, 0, 0, 0.35);
+}
+html.dark .nathlee-drawer-surface {
+  background:
+    linear-gradient(180deg, rgba(20, 20, 20, 0.99) 0%, rgba(10, 10, 10, 0.99) 100%);
+  border-left-color: rgba(255, 255, 255, 0.09);
+  box-shadow: -30px 0 90px -28px rgba(0, 0, 0, 0.9);
+}
+
+@media (max-width: 639px) {
+  .nathlee-modal-mobile-sheet {
+    border-radius: 1.75rem 1.75rem 0 0;
+    max-height: 92dvh;
+  }
+}
+
+/* ------------------------------------------------------------
+   Hero-only photo treatment
+   ------------------------------------------------------------ */
+
+.hero-editorial-photo {
+  filter: grayscale(100%) contrast(1.08) brightness(0.92);
+  transition: filter 700ms var(--nl-ease), transform 900ms var(--nl-ease);
+  will-change: filter, transform;
+}
+@media (hover: hover) {
+  .hero-editorial-photo:hover {
+    filter: grayscale(0%) contrast(1.02) brightness(1);
+    transform: scale(1.018);
+  }
+}
+
+/* ------------------------------------------------------------
+   Loading & progress
+   ------------------------------------------------------------ */
+
+@keyframes nl-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes nl-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 100%
+  );
+  animation: nl-shimmer 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+html:not(.dark) .skeleton-shimmer::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.06) 50%,
+    transparent 100%
+  );
+}
+
+@keyframes nl-progress-indeterminate {
+  0% {
+    transform: translateX(-100%) scaleX(0.35);
+  }
+  55% {
+    transform: translateX(20%) scaleX(0.65);
+  }
+  100% {
+    transform: translateX(100%) scaleX(0.4);
+  }
+}
+
+.nathlee-route-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 90;
+  pointer-events: none;
+  overflow: hidden;
+}
+.nathlee-route-progress::after {
+  content: "";
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #5E9E6F 0%, #F472B6 55%, #F472B6 100%);
+  box-shadow: 0 0 12px rgba(244, 114, 182, 0.5);
+  animation: nl-progress-indeterminate 1.15s var(--nl-ease) infinite;
+}
+
+@keyframes nl-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+.nathlee-float {
+  animation: nl-float 7s ease-in-out infinite;
+  will-change: transform;
+}
+.nathlee-float-slow {
+  animation: nl-float 9.5s ease-in-out infinite;
+  animation-delay: -2.5s;
+  will-change: transform;
+}
+
+/* Brand boot screen */
+@keyframes nl-boot-bar {
+  0%,
+  100% {
+    transform: scaleY(0.32);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+@keyframes nl-boot-fade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.nathlee-boot {
+  animation: nl-boot-fade 240ms ease both;
+}
+.nathlee-boot-bar {
+  transform-origin: bottom center;
+  animation: nl-boot-bar 1.15s var(--nl-ease) infinite;
+}
+
+/* ------------------------------------------------------------
+   Decorative & editorial
+   ------------------------------------------------------------ */
+
+@keyframes nl-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+.editorial-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: nl-marquee 42s linear infinite;
+  will-change: transform;
+}
+.editorial-marquee:hover .editorial-marquee-track {
+  animation-play-state: paused;
+}
+
+.risograph-dots {
+  background-image: radial-gradient(rgba(244, 114, 182, 0.3) 1px, transparent 1px);
+  background-size: 10px 10px;
+}
+.risograph-dots-green {
+  background-image: radial-gradient(rgba(94, 158, 111, 0.3) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+.nathlee-grid-lines {
+  background-image:
+    linear-gradient(to right, rgba(161, 161, 170, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(161, 161, 170, 0.16) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 40%, black 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 40%, black 30%, transparent 75%);
+}
+
+/*
+ * Grainy gradient (noise gradient) surface.
+ * Organic lime glow on the left, emerald/teal through the middle, deep ink
+ * contrast and soft pink accents, finished with a fine procedural noise layer.
+ *
+ * Paint-only utility: it sets background + texture and never layout. Apply it
+ * to a positioned block (the noise layer is an absolutely positioned ::after),
+ * and give that block its own rounded shape via `border-radius` as usual.
+ * Kept intentionally dark in every theme: it backs dark game surfaces.
+ */
+.nathlee-grain {
+  background-color: #070b0b;
+  background-image:
+    radial-gradient(
+      ellipse 58% 74% at 0% 14%,
+      rgba(196, 232, 73, 0.5) 0%,
+      rgba(154, 214, 58, 0.26) 24%,
+      rgba(24, 120, 92, 0.2) 46%,
+      transparent 66%
+    ),
+    radial-gradient(ellipse 54% 62% at 68% 0%, rgba(16, 110, 92, 0.5) 0%, transparent 62%),
+    radial-gradient(ellipse 44% 52% at 102% 74%, rgba(244, 114, 182, 0.17) 0%, transparent 62%),
+    radial-gradient(ellipse 64% 68% at 30% 106%, rgba(18, 74, 78, 0.55) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 56% at 62% 56%, rgba(47, 107, 69, 0.22) 0%, transparent 66%),
+    linear-gradient(158deg, #101c11 0%, #0a1a17 34%, #060d0f 66%, #070508 100%);
+  background-repeat: no-repeat;
+}
+
+.nathlee-grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.42;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+/*
+ * Hosts for official embeds that inject their own markup (X widgets.js,
+ * Instagram embed.js). Their wrapper elements ship fixed margins that would
+ * leave asymmetric gaps inside a card, so neutralise only the vertical ones
+ * and centre the widget. Width/height are never forced - both platforms own
+ * their own responsive sizing.
+ */
+.nathlee-embed-host > div {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.nathlee-glow {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+/*
+ * Top-attached navbar: square top corners against the viewport edge, rounded
+ * bottom corners, and inverted (concave) fillets where the bar meets the top.
+ * The fillets inherit the bar's background so every theme/blur state matches.
+ *
+ * The header wrapper must keep a horizontal inset at least as wide as the
+ * fillet so the crescents are never clipped by the viewport.
+ */
+.nathlee-topbar {
+  position: relative;
+}
+
+.nathlee-topbar::before,
+.nathlee-topbar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 14px;
+  height: 14px;
+  background-color: inherit;
+  -webkit-backdrop-filter: blur(40px) saturate(140%);
+  backdrop-filter: blur(40px) saturate(140%);
+  pointer-events: none;
+  transition: background-color 300ms ease;
+}
+
+.nathlee-topbar::before {
+  right: 100%;
+  border-bottom-right-radius: 14px;
+}
+
+.nathlee-topbar::after {
+  left: 100%;
+  border-bottom-left-radius: 14px;
+}
+
+@media (min-width: 640px) {
+  .nathlee-topbar::before,
+  .nathlee-topbar::after {
+    width: 18px;
+    height: 18px;
+  }
+
+  .nathlee-topbar::before {
+    border-bottom-right-radius: 18px;
+  }
+
+  .nathlee-topbar::after {
+    border-bottom-left-radius: 18px;
+  }
+}
+
+/* Transparent overlay state (home hero): no fillets, no backdrop blur. */
+.nathlee-topbar-clear::before,
+.nathlee-topbar-clear::after {
+  background-color: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.nathlee-arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-family: var(--font-commissioner), "Commissioner", sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #71717A;
+  transition: color 180ms ease, gap 200ms var(--nl-ease);
+}
+.nathlee-arrow-link:hover {
+  color: #BE185D;
+  gap: 0.625rem;
+}
+html.dark .nathlee-arrow-link {
+  color: #A1A1AA;
+}
+html.dark .nathlee-arrow-link:hover {
+  color: #F472B6;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Scroll-triggered CSS reveal fallback for server-rendered blocks */
+@keyframes nl-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.nathlee-fade-up {
+  animation: nl-fade-up 520ms var(--nl-ease) both;
+}
+
+/* ------------------------------------------------------------
+   Meet Nath & Lee (/nathlee)
+   ------------------------------------------------------------ */
+
+.nl-page {
+  --nl-mint: #A5F3C4;
+  --nl-pink: #F4A7D7;
+}
+
+@keyframes nl-scroll-cue {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(9px);
+    opacity: 0;
+  }
+}
+.nl-scroll-cue {
+  animation: nl-scroll-cue 1.8s ease-in-out infinite;
+}
+
+@keyframes nl-split-flow {
+  0%,
+  100% {
+    background-position: 50% 0%;
+  }
+  50% {
+    background-position: 50% 100%;
+  }
+}
+.nl-split-line {
+  background: linear-gradient(180deg, #a5f3c4 0%, #ffffff 45%, #f4a7d7 100%);
+  background-size: 100% 220%;
+  animation: nl-split-flow 8s ease-in-out infinite;
+  opacity: 0.75;
+}
+
+/* ------------------------------------------------------------
+   Landing hero & editorial decorations
+   ------------------------------------------------------------ */
+
+.nl-hero-image {
+  animation: nl-hero-zoom 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes nl-hero-zoom {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+
+
+.nl-vignette {
+  background: radial-gradient(
+    ellipse 120% 95% at 50% 42%,
+    transparent 38%,
+    rgba(0, 0, 0, 0.5) 100%
+  );
+}
+
+.nl-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+.nl-ribbon-path {
+  transform-origin: center;
+  animation: nl-ribbon-drift 16s ease-in-out infinite;
+}
+.nl-ribbon-path-slow {
+  animation-duration: 22s;
+  animation-direction: reverse;
+}
+.nl-ribbon-path-fast {
+  animation-duration: 11s;
+}
+@keyframes nl-ribbon-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate3d(0, -12px, 0);
+    opacity: 1;
+  }
+}
+
+.nl-divider-svg {
+  mask-image: linear-gradient(90deg, transparent 0%, black 18%, black 82%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 18%, black 82%, transparent 100%);
+}
+
+.nl-spark {
+  position: absolute;
+  border-radius: 9999px;
+  opacity: 0;
+  animation-name: nl-spark-twinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+.nl-spark-mint {
+  background: #a5f3c4;
+  box-shadow: 0 0 8px 1px rgba(165, 243, 196, 0.8);
+}
+.nl-spark-pink {
+  background: #f4a7d7;
+  box-shadow: 0 0 8px 1px rgba(244, 167, 215, 0.8);
+}
+.nl-spark-white {
+  background: #ffffff;
+  box-shadow: 0 0 7px 1px rgba(255, 255, 255, 0.7);
+}
+@keyframes nl-spark-twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.6) translateY(0);
+  }
+  10% {
+    opacity: 0.9;
+    transform: scale(1) translateY(-2px);
+  }
+  20% {
+    opacity: 0;
+    transform: scale(0.7) translateY(-5px);
+  }
+  60% {
+    opacity: 0;
+  }
+}
+
+/* ============================================================
+   Discover info panel — animated avatar ring (green / pink)
+   ============================================================ */
+@keyframes nl-ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.nl-avatar-ring {
+  background: conic-gradient(
+    from 0deg,
+    #5e9e6f 0%,
+    #a5f3c4 28%,
+    #f472b6 58%,
+    #5e9e6f 100%
+  );
+  -webkit-mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 3.5px),
+    #000 calc(100% - 3px)
+  );
+  mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 3.5px),
+    #000 calc(100% - 3px)
+  );
+  animation: nl-ring-spin 5s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nl-avatar-ring {
+    animation: none !important;
+  }
+}
+
+/* Animated underline for navigation links */
+.nl-nav-underline {
+  position: relative;
+}
+.nl-nav-underline::after {
+  content: "";
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 0.35rem;
+  height: 1px;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(90deg, #5E9E6F, #f472b6);
+  transition: transform 260ms var(--nl-ease);
+}
+.nl-nav-underline:hover::after,
+.nl-nav-underline[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+/* Refined navigation labels without changing hit areas or active-state logic. */
+.nl-nav-underline {
+  transition: color 180ms ease;
+  letter-spacing: 0.11em;
+}
+.nl-nav-underline:hover {
+  color: var(--nl-pink);
+}
+
+/* ------------------------------------------------------------
+   Accessibility
+   ------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  main h1,
+  main h2,
+  .nl-heading-enter {
+    animation: none !important;
+  }
+  .nl-cursor-glow {
+    display: none !important;
+  }
+  .hero-editorial-photo,
+  .nathlee-card,
+  .nathlee-btn,
+  .nathlee-btn-primary,
+  .nathlee-btn-secondary,
+  .nathlee-media-frame img {
+    transition-duration: 0.01ms !important;
+  }
+  .nathlee-card-hover:hover,
+  .nathlee-media-frame:hover img,
+  .nathlee-btn:active,
+  .nathlee-btn-primary:active,
+  .nathlee-btn-secondary:active {
+    transform: none !important;
+  }
+  .skeleton-shimmer::after,
+  .editorial-marquee-track,
+  .nathlee-route-progress::after,
+  .nathlee-boot-bar,
+  .nathlee-float,
+  .nathlee-float-slow {
+    animation: none !important;
+  }
+  .nathlee-fade-up {
+    animation: none !important;
+  }
+  .nl-scroll-cue,
+  .nl-split-line,
+  .nl-hero-image,
+  .nl-ribbon-path,
+  .nl-spark {
+    animation: none !important;
+  }
+  .nl-nav-underline::after {
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

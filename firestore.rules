@@ -1,0 +1,597 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Pillar 4 Safety Net: Default deny all access
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Reusable Hardened Helpers ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isEmailVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isEmailVerified() && (
+        request.auth.token.email == 'johnrenzbandianon9@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isHttpsUrl(url) {
+      return url is string && url.size() >= 8 && url.size() <= 500 && url.matches('^https://.+');
+    }
+
+    function isSafeMediaUrl(data, key, maxLen) {
+      return !(key in data) || (
+        data[key] is string &&
+        data[key].size() <= maxLen &&
+        (data[key] == '' || data[key].matches('^https://.+') || data[key].matches('^/[a-zA-Z0-9._/-]+$'))
+      );
+    }
+
+    function isOptionalString(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isOptionalNumber(data, key) {
+      return !(key in data) || data[key] == null || (data[key] is number && data[key] >= 0);
+    }
+
+    function isValidPlatform(p) {
+      return p in ['x', 'tiktok', 'instagram', 'youtube', 'facebook', 'pinterest', 'tumblr'];
+    }
+
+    function isValidCategory(c) {
+      return c in ['design', 'edit', 'story', 'art', 'photo', 'merch', 'project', 'wattpad'];
+    }
+
+    // --- Validation Blueprints (called on both create and update) ---
+    function isValidCreator(data) {
+      return data.keys().hasAll([
+          'handle', 'name', 'role', 'roleFilter', 'specialtyTags', 'bio',
+          'location', 'joinedDate', 'nathleeVerificationStatus', 'featured',
+          'worksCount', 'posterVariant', 'monogram', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'handle', 'name', 'role', 'roleFilter', 'specialtyTags', 'bio',
+          'location', 'joinedDate', 'nathleeVerificationStatus', 'featured',
+          'worksCount', 'avatarUrl', 'bannerUrl', 'posterVariant', 'monogram',
+          'isDemo', 'createdAt', 'updatedAt'
+        ])
+        && data.handle is string && data.handle.size() >= 2 && data.handle.size() <= 40 && data.handle.matches('^[a-zA-Z0-9._-]+$')
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 80
+        && data.role is string && data.role.size() >= 1 && data.role.size() <= 80
+        && data.roleFilter in ['director', 'editor', 'designer', 'writer', 'artist']
+        && data.specialtyTags is list && data.specialtyTags.size() <= 10
+        && (data.specialtyTags.size() == 0 || (data.specialtyTags[0] is string && data.specialtyTags[0].size() <= 40))
+        && data.bio is string && data.bio.size() <= 1200
+        && data.location is string && data.location.size() <= 80
+        && data.joinedDate is string && data.joinedDate.size() <= 32
+        && data.nathleeVerificationStatus in ['nathlee_verified', 'pending', 'rejected', 'unverified']
+        && data.featured is bool
+        && data.worksCount is number && data.worksCount >= 0 && data.worksCount <= 100000
+        && isSafeMediaUrl(data, 'avatarUrl', 500)
+        && isSafeMediaUrl(data, 'bannerUrl', 500)
+        && data.posterVariant in ['halftone-pink', 'swiss-green', 'monograph-noir', 'polaroid-amber', 'zine-cobalt', 'acoustic-sage']
+        && data.monogram is string && data.monogram.size() >= 1 && data.monogram.size() <= 3
+        && (!('isDemo' in data) || data.isDemo is bool)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCreatorPrivateInfo(data) {
+      return data.keys().hasAll(['updatedAt'])
+        && data.keys().hasOnly(['contactEmail', 'internalNotes', 'updatedAt'])
+        && isOptionalString(data, 'contactEmail', 160)
+        && isOptionalString(data, 'internalNotes', 2000)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSocialAccount(data) {
+      return data.keys().hasAll([
+          'creatorId', 'platform', 'platformAccountId', 'username', 'profileUrl',
+          'statsSource', 'statsSourceLabel', 'platformVerificationStatus',
+          'ownershipStatus', 'syncStatus', 'syncMessage', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'creatorId', 'platform', 'platformAccountId', 'username', 'profileUrl',
+          'followerCount', 'statsSource', 'statsSourceLabel', 'platformVerificationStatus',
+          'ownershipStatus', 'syncStatus', 'syncMessage', 'note',
+          'lastStatsUpdatedAt', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.creatorId)
+        && isValidPlatform(data.platform)
+        && data.platformAccountId is string && data.platformAccountId.size() >= 1 && data.platformAccountId.size() <= 128
+        && data.username is string && data.username.size() >= 1 && data.username.size() <= 100
+        && isHttpsUrl(data.profileUrl)
+        && isOptionalNumber(data, 'followerCount')
+        && data.statsSource in ['official_api', 'creator_submitted', 'admin_maintained', 'unavailable']
+        && data.statsSourceLabel is string && data.statsSourceLabel.size() <= 80
+        && data.platformVerificationStatus in ['platform_verified', 'unverified', 'unknown']
+        && data.ownershipStatus in ['verified', 'pending_review', 'rejected', 'unverified']
+        && data.syncStatus in ['synced', 'credentials_missing', 'api_error', 'not_supported', 'manual']
+        && data.syncMessage is string && data.syncMessage.size() <= 300
+        && isOptionalString(data, 'note', 240)
+        && (!('lastStatsUpdatedAt' in data) || data.lastStatsUpdatedAt == null || data.lastStatsUpdatedAt is timestamp)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidStatsHistory(data) {
+      return data.keys().hasAll(['creatorId', 'accountId', 'platform', 'statsSource', 'note', 'recordedAt'])
+        && data.keys().hasOnly(['creatorId', 'accountId', 'platform', 'followerCount', 'previousFollowerCount', 'statsSource', 'note', 'recordedAt'])
+        && isValidId(data.creatorId)
+        && isValidId(data.accountId)
+        && isValidPlatform(data.platform)
+        && isOptionalNumber(data, 'followerCount')
+        && isOptionalNumber(data, 'previousFollowerCount')
+        && data.statsSource in ['official_api', 'creator_submitted', 'admin_maintained', 'unavailable']
+        && data.note is string && data.note.size() <= 300
+        && data.recordedAt is timestamp;
+    }
+
+    function isValidSocialAccountIndex(data) {
+      return data.keys().hasAll(['creatorId', 'accountId', 'platform', 'platformAccountId', 'username', 'createdAt'])
+        && data.keys().hasOnly(['creatorId', 'accountId', 'platform', 'platformAccountId', 'username', 'createdAt'])
+        && isValidId(data.creatorId)
+        && isValidId(data.accountId)
+        && isValidPlatform(data.platform)
+        && data.platformAccountId is string && data.platformAccountId.size() >= 1 && data.platformAccountId.size() <= 128
+        && data.username is string && data.username.size() >= 1 && data.username.size() <= 100
+        && data.createdAt is timestamp;
+    }
+
+    function isValidVerificationRecord(data) {
+      return data.keys().hasAll(['creatorId', 'scope', 'decision', 'reviewerUid', 'evidenceNote', 'createdAt'])
+        && data.keys().hasOnly(['creatorId', 'accountId', 'scope', 'decision', 'reviewerUid', 'evidenceNote', 'createdAt'])
+        && isValidId(data.creatorId)
+        && isOptionalString(data, 'accountId', 128)
+        && data.scope in ['creator_identity', 'social_ownership', 'stats_correction']
+        && data.decision in ['nathlee_verified', 'verified', 'pending', 'rejected', 'unverified', 'updated']
+        && data.reviewerUid == request.auth.uid
+        && data.evidenceNote is string && data.evidenceNote.size() <= 600
+        && data.createdAt is timestamp;
+    }
+
+    function isValidCreation(data) {
+      return data.keys().hasAll([
+          'title', 'creatorHandle', 'creatorName', 'category', 'categoryLabel',
+          'platform', 'platformUrl', 'fandom', 'description',
+          'savesCount', 'viewsCount', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'title', 'creatorHandle', 'creatorName', 'category', 'categoryLabel',
+          'platform', 'platformUrl', 'fandom', 'description',
+          'savesCount', 'viewsCount', 'featured', 'image', 'posterVariant',
+          'posterCode', 'duration', 'editType', 'storyTags', 'storyStatus',
+          'storySubgenre', 'language', 'chapters',
+          'sourceType', 'fanCategory', 'platformId', 'externalPostId', 'externalKey',
+          'creatorUsername', 'creatorDisplayName', 'creatorAvatarUrl', 'creatorProfileUrl',
+          'mediaUrl', 'mediaKind', 'status', 'published', 'curatedByAdmin',
+          'submittedByUid', 'submittedByHandle', 'permissionConfirmed',
+          'discoverySource', 'subject', 'firstDiscoveredAt', 'lastDiscoveredAt', 'discoveryKeyword',
+          'createdAt', 'updatedAt'
+        ])
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
+        && data.creatorHandle is string && data.creatorHandle.size() >= 1 && data.creatorHandle.size() <= 60
+        && data.creatorName is string && data.creatorName.size() >= 1 && data.creatorName.size() <= 80
+        && isValidCategory(data.category)
+        && data.categoryLabel is string && data.categoryLabel.size() <= 40
+        && data.platform is string && data.platform.size() <= 60
+        && isHttpsUrl(data.platformUrl)
+        && data.fandom is string && data.fandom.size() <= 60
+        && data.description is string && data.description.size() <= 1000
+        && data.savesCount is number && data.savesCount >= 0
+        && data.viewsCount is number && data.viewsCount >= 0
+        && (!('featured' in data) || data.featured is bool)
+        && isSafeMediaUrl(data, 'image', 500)
+        && isOptionalString(data, 'posterVariant', 40)
+        && isOptionalString(data, 'posterCode', 40)
+        && isOptionalString(data, 'duration', 20)
+        && isOptionalString(data, 'editType', 30)
+        && (!('storyTags' in data) || (data.storyTags is list && data.storyTags.size() <= 5 && (data.storyTags.size() == 0 || data.storyTags[0] is string)))
+        && isOptionalString(data, 'storyStatus', 20)
+        && isOptionalString(data, 'storySubgenre', 60)
+        && isOptionalString(data, 'language', 40)
+        && (!('chapters' in data) || (data.chapters is number && data.chapters >= 0))
+        && (!('sourceType' in data) || data.sourceType in ['external', 'upload', 'curated'])
+        && isOptionalString(data, 'fanCategory', 60)
+        && isOptionalString(data, 'platformId', 20)
+        && isOptionalString(data, 'externalPostId', 60)
+        && isOptionalString(data, 'externalKey', 120)
+        && isOptionalString(data, 'creatorUsername', 60)
+        && isOptionalString(data, 'creatorDisplayName', 80)
+        && isSafeMediaUrl(data, 'creatorAvatarUrl', 500)
+        && isSafeMediaUrl(data, 'creatorProfileUrl', 500)
+        && isSafeMediaUrl(data, 'mediaUrl', 500)
+        && (!('mediaKind' in data) || data.mediaKind in ['embed', 'image', 'video', 'text'])
+        && (!('status' in data) || data.status in ['pending', 'approved', 'rejected', 'needs_correction'])
+        && (!('published' in data) || data.published is bool)
+        && (!('curatedByAdmin' in data) || data.curatedByAdmin is bool)
+        && isOptionalString(data, 'submittedByUid', 128)
+        && isOptionalString(data, 'submittedByHandle', 60)
+        && (!('permissionConfirmed' in data) || data.permissionConfirmed is bool)
+        && (!('discoverySource' in data) || data.discoverySource in ['manual', 'automated'])
+        && (!('subject' in data) || data.subject in ['nathlee', 'nathan', 'gehlee'])
+        && isOptionalString(data, 'firstDiscoveredAt', 64)
+        && isOptionalString(data, 'lastDiscoveredAt', 64)
+        && isOptionalString(data, 'discoveryKeyword', 120)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCollection(data) {
+      return data.keys().hasAll(['title', 'curatorHandle', 'description', 'era', 'creationIds', 'createdAt'])
+        && data.keys().hasOnly(['title', 'curatorHandle', 'description', 'era', 'image', 'creationIds', 'createdAt'])
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 120
+        && data.curatorHandle is string && data.curatorHandle.size() >= 1 && data.curatorHandle.size() <= 60
+        && data.description is string && data.description.size() <= 600
+        && data.era is string && data.era.size() <= 60
+        && isSafeMediaUrl(data, 'image', 500)
+        && data.creationIds is list && data.creationIds.size() <= 50
+        && (data.creationIds.size() == 0 || data.creationIds[0] is string)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidCollabPost(data) {
+      return data.keys().hasAll(['lookingFor', 'title', 'authorHandle', 'authorUid', 'details', 'createdAt'])
+        && data.keys().hasOnly(['lookingFor', 'title', 'authorHandle', 'authorUid', 'details', 'createdAt'])
+        && data.lookingFor is string && data.lookingFor.size() >= 1 && data.lookingFor.size() <= 60
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 140
+        && data.authorHandle is string && data.authorHandle.size() >= 1 && data.authorHandle.size() <= 60
+        && data.authorUid is string && data.authorUid.size() >= 1 && data.authorUid.size() <= 128
+        && data.details is string && data.details.size() <= 400
+        && data.createdAt is timestamp;
+    }
+
+    function isValidSubmission(data) {
+      return data.keys().hasAll([
+          'title', 'creatorHandle', 'category', 'platform', 'platformUrl',
+          'description', 'submittedByUid', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'title', 'creatorHandle', 'category', 'platform', 'platformUrl',
+          'description', 'submittedByUid', 'status',
+          'fanCategory', 'sourceType', 'platformId', 'externalPostId', 'externalKey',
+          'creatorDisplayName', 'creatorAvatarUrl', 'creatorProfileUrl',
+          'mediaUrl', 'mediaKind', 'permissionConfirmed', 'submittedByHandle',
+          'correctionNote', 'createdAt', 'updatedAt'
+        ])
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
+        && data.creatorHandle is string && data.creatorHandle.size() >= 1 && data.creatorHandle.size() <= 60
+        && isValidCategory(data.category)
+        && data.platform is string && data.platform.size() >= 1 && data.platform.size() <= 60
+        && isHttpsUrl(data.platformUrl)
+        && data.description is string && data.description.size() <= 1000
+        && data.submittedByUid is string && data.submittedByUid.size() >= 1 && data.submittedByUid.size() <= 128
+        && data.status in ['pending', 'approved', 'rejected', 'needs_correction']
+        && (!('sourceType' in data) || data.sourceType in ['external', 'upload', 'curated'])
+        && isOptionalString(data, 'fanCategory', 60)
+        && isOptionalString(data, 'platformId', 20)
+        && isOptionalString(data, 'externalPostId', 60)
+        && isOptionalString(data, 'externalKey', 120)
+        && isOptionalString(data, 'creatorDisplayName', 80)
+        && isSafeMediaUrl(data, 'creatorAvatarUrl', 500)
+        && isSafeMediaUrl(data, 'creatorProfileUrl', 500)
+        && isSafeMediaUrl(data, 'mediaUrl', 500)
+        && (!('mediaKind' in data) || data.mediaKind in ['embed', 'image', 'video', 'text'])
+        && (!('permissionConfirmed' in data) || data.permissionConfirmed is bool)
+        && isOptionalString(data, 'submittedByHandle', 60)
+        && isOptionalString(data, 'correctionNote', 300)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCreatorClaim(data) {
+      return data.keys().hasAll([
+          'displayName', 'requestedHandle', 'role', 'platform',
+          'platformUsername', 'profileUrl', 'evidenceNote',
+          'submittedByUid', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'displayName', 'requestedHandle', 'role', 'platform',
+          'platformUsername', 'profileUrl', 'evidenceNote',
+          'submittedByUid', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80
+        && data.requestedHandle is string && data.requestedHandle.size() >= 2 && data.requestedHandle.size() <= 40 && data.requestedHandle.matches('^[a-zA-Z0-9._-]+$')
+        && data.role is string && data.role.size() >= 1 && data.role.size() <= 80
+        && isValidPlatform(data.platform)
+        && data.platformUsername is string && data.platformUsername.size() >= 1 && data.platformUsername.size() <= 100
+        && isHttpsUrl(data.profileUrl)
+        && data.evidenceNote is string && data.evidenceNote.size() <= 600
+        && data.submittedByUid is string && data.submittedByUid.size() >= 1 && data.submittedByUid.size() <= 128
+        && data.status in ['pending', 'approved', 'rejected']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCafeNote(data) {
+      return data.keys().hasAll([
+          'message', 'authorName', 'authorUid', 'mood', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'message', 'authorName', 'authorUid', 'mood', 'createdAt'
+        ])
+        && data.message is string && data.message.size() >= 3 && data.message.size() <= 400
+        && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 60
+        && data.authorUid is string && data.authorUid.size() >= 1 && data.authorUid.size() <= 128
+        && data.mood in ['warm', 'appreciation', 'thought', 'cheer']
+        && data.createdAt is timestamp;
+    }
+
+    // --- Admin Registry ---
+    match /admins/{userId} {
+      allow get: if isValidId(userId) && isSignedIn() && (request.auth.uid == userId || isAdmin());
+      allow list: if isAdmin();
+      allow create, update, delete: if isValidId(userId) && isAdmin();
+    }
+
+    // --- Startup Connection Test ---
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // --- Creators (Public Read, Admin-Only Write, Isolated PII) ---
+    match /creators/{creatorId} {
+      allow get: if isValidId(creatorId);
+      allow list: if request.query.limit is int && request.query.limit > 0 && request.query.limit <= 100;
+      allow create: if isValidId(creatorId)
+        && isAdmin()
+        && isValidCreator(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(creatorId)
+        && isAdmin()
+        && isValidCreator(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'handle', 'name', 'role', 'roleFilter', 'specialtyTags', 'bio',
+          'location', 'joinedDate', 'nathleeVerificationStatus', 'featured',
+          'worksCount', 'avatarUrl', 'bannerUrl', 'posterVariant', 'monogram',
+          'isDemo', 'updatedAt'
+        ]);
+      allow delete: if isValidId(creatorId) && isAdmin();
+
+      // Isolated PII subcollection (contact email, internal admin notes)
+      match /private/{docId} {
+        allow get: if isValidId(creatorId) && isValidId(docId) && isAdmin();
+        allow list: if isAdmin();
+        allow create, update: if isValidId(creatorId)
+          && isValidId(docId)
+          && isAdmin()
+          && isValidCreatorPrivateInfo(incoming())
+          && incoming().updatedAt == request.time;
+        allow delete: if isValidId(creatorId) && isValidId(docId) && isAdmin();
+      }
+
+      // Connected social media accounts (Master Gate checks parent exists)
+      match /socialAccounts/{accountId} {
+        allow get: if isValidId(creatorId) && isValidId(accountId);
+        allow list: if resource.data.creatorId == creatorId;
+        allow create: if isValidId(creatorId)
+          && isValidId(accountId)
+          && isAdmin()
+          && isValidSocialAccount(incoming())
+          && incoming().creatorId == creatorId
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/creators/$(creatorId));
+        allow update: if isValidId(creatorId)
+          && isValidId(accountId)
+          && isAdmin()
+          && isValidSocialAccount(incoming())
+          && incoming().creatorId == existing().creatorId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'platformAccountId', 'username', 'profileUrl', 'followerCount',
+            'statsSource', 'statsSourceLabel', 'platformVerificationStatus',
+            'ownershipStatus', 'syncStatus', 'syncMessage', 'note',
+            'lastStatsUpdatedAt', 'updatedAt'
+          ]);
+        allow delete: if isValidId(creatorId) && isValidId(accountId) && isAdmin();
+
+        // Traceable public follower stats history (no PII)
+        match /statsHistory/{entryId} {
+          allow get: if isValidId(creatorId) && isValidId(accountId) && isValidId(entryId);
+          allow list: if resource.data.creatorId == creatorId && resource.data.accountId == accountId;
+          allow create: if isValidId(creatorId)
+            && isValidId(accountId)
+            && isValidId(entryId)
+            && isAdmin()
+            && isValidStatsHistory(incoming())
+            && incoming().creatorId == creatorId
+            && incoming().accountId == accountId
+            && incoming().recordedAt == request.time
+            && exists(/databases/$(database)/documents/creators/$(creatorId)/socialAccounts/$(accountId));
+          allow update, delete: if false; // Immutable audit history
+        }
+      }
+    }
+
+    // --- Uniqueness Index for Platform Account IDs ---
+    match /socialAccountIndex/{indexKey} {
+      allow get: if isValidId(indexKey) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(indexKey)
+        && isAdmin()
+        && isValidSocialAccountIndex(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(indexKey) && isAdmin();
+    }
+
+    // --- Admin-Only Verification Audit Records ---
+    match /verificationRecords/{recordId} {
+      allow get: if isValidId(recordId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(recordId)
+        && isAdmin()
+        && isValidVerificationRecord(incoming())
+        && incoming().createdAt == request.time;
+      allow update, delete: if false; // Immutable audit log
+    }
+
+    // --- Creations Archive (Public Read, Admin Write) ---
+    match /creations/{creationId} {
+      allow get: if isValidId(creationId);
+      allow list: if request.query.limit is int && request.query.limit > 0 && request.query.limit <= 100;
+      allow create: if isValidId(creationId)
+        && isAdmin()
+        && isValidCreation(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(creationId)
+        && isAdmin()
+        && isValidCreation(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'creatorHandle', 'creatorName', 'category', 'categoryLabel',
+          'platform', 'platformUrl', 'fandom', 'description',
+          'savesCount', 'viewsCount', 'featured', 'image', 'posterVariant',
+          'posterCode', 'duration', 'editType', 'storyTags', 'storyStatus',
+          'storySubgenre', 'language', 'chapters',
+          'sourceType', 'fanCategory', 'platformId', 'externalPostId', 'externalKey',
+          'creatorUsername', 'creatorDisplayName', 'creatorAvatarUrl', 'creatorProfileUrl',
+          'mediaUrl', 'mediaKind', 'status', 'published', 'curatedByAdmin',
+          'submittedByUid', 'submittedByHandle', 'permissionConfirmed',
+          'discoverySource', 'subject', 'firstDiscoveredAt', 'lastDiscoveredAt', 'discoveryKeyword', 'updatedAt'
+        ]);
+      allow delete: if isValidId(creationId) && isAdmin();
+    }
+
+    // --- Curated Collections (Public Read, Admin Write) ---
+    match /collections/{collectionId} {
+      allow get: if isValidId(collectionId);
+      allow list: if request.query.limit is int && request.query.limit > 0 && request.query.limit <= 100;
+      allow create: if isValidId(collectionId)
+        && isAdmin()
+        && isValidCollection(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if isValidId(collectionId)
+        && isAdmin()
+        && isValidCollection(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'curatorHandle', 'description', 'era', 'image', 'creationIds'
+        ]);
+      allow delete: if isValidId(collectionId) && isAdmin();
+    }
+
+    // --- Collaboration Board (Public Read, Signed-In Create Own) ---
+    match /collabPosts/{postId} {
+      allow get: if isValidId(postId);
+      allow list: if request.query.limit is int && request.query.limit > 0 && request.query.limit <= 100;
+      allow create: if isValidId(postId)
+        && isEmailVerified()
+        && isValidCollabPost(incoming())
+        && incoming().authorUid == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow update: if isValidId(postId)
+        && isEmailVerified()
+        && isValidCollabPost(incoming())
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && (isAdmin() || (existing().authorUid == request.auth.uid
+          && incoming().diff(existing()).affectedKeys().hasOnly(['lookingFor', 'title', 'authorHandle', 'details'])));
+      allow delete: if isValidId(postId) && isEmailVerified() && (isAdmin() || existing().authorUid == request.auth.uid);
+    }
+
+    // --- Community Submissions (Owner Read Own, Admin Review All) ---
+    match /submissions/{submissionId} {
+      allow get: if isValidId(submissionId) && isSignedIn() && (isAdmin() || existing().submittedByUid == request.auth.uid);
+      allow list: if isSignedIn() && (isAdmin() || resource.data.submittedByUid == request.auth.uid);
+      allow create: if isValidId(submissionId)
+        && isEmailVerified()
+        && isValidSubmission(incoming())
+        && incoming().submittedByUid == request.auth.uid
+        && incoming().status == 'pending'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(submissionId)
+        && isAdmin()
+        && isValidSubmission(incoming())
+        && incoming().submittedByUid == existing().submittedByUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'correctionNote', 'updatedAt']);
+      allow delete: if isValidId(submissionId) && isAdmin();
+    }
+
+    // --- Creator Profile & Social Account Ownership Claims ---
+    match /creatorClaims/{claimId} {
+      allow get: if isValidId(claimId) && isSignedIn() && (isAdmin() || existing().submittedByUid == request.auth.uid);
+      allow list: if isSignedIn() && (isAdmin() || resource.data.submittedByUid == request.auth.uid);
+      allow create: if isValidId(claimId)
+        && isEmailVerified()
+        && isValidCreatorClaim(incoming())
+        && incoming().submittedByUid == request.auth.uid
+        && incoming().status == 'pending'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(claimId)
+        && isAdmin()
+        && isValidCreatorClaim(incoming())
+        && incoming().submittedByUid == existing().submittedByUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'evidenceNote', 'updatedAt']);
+      allow delete: if isValidId(claimId) && isAdmin();
+    }
+
+    // --- Automated Social Media Discovery (Admin-Only Management) ---
+    match /discoveryConfig/{configId} {
+      allow get: if isValidId(configId) && isAdmin();
+      allow list: if isAdmin();
+      allow create, update: if isValidId(configId) && isAdmin();
+      allow delete: if isValidId(configId) && isAdmin();
+    }
+
+    match /discoveredPosts/{postDocId} {
+      allow get: if isValidId(postDocId) && isAdmin();
+      allow list: if isAdmin();
+      allow create, update, delete: if isValidId(postDocId) && isAdmin();
+    }
+
+    match /discoveryRuns/{runId} {
+      allow get: if isValidId(runId) && isAdmin();
+      allow list: if isAdmin();
+      allow create, update, delete: if isValidId(runId) && isAdmin();
+    }
+
+    // --- NathLee Café Little Notes (Public Read, Verified Sign-In Permanent Notes) ---
+    match /cafeNotes/{noteId} {
+      allow get: if isValidId(noteId);
+      allow list: if request.query.limit is int && request.query.limit > 0 && request.query.limit <= 100;
+      allow create: if isValidId(noteId)
+        && isEmailVerified()
+        && isValidCafeNote(incoming())
+        && incoming().authorUid == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow update: if false; // Notes are permanent guestbook entries
+      allow delete: if isValidId(noteId) && isEmailVerified() && (isAdmin() || existing().authorUid == request.auth.uid);
+    }
+  }
+}

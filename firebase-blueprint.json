@@ -1,0 +1,555 @@
+{
+  "entities": {
+    "Creator": {
+      "title": "Creator",
+      "description": "Public creator profile record without private PII. Verification is strictly separate from external platform verification.",
+      "type": "object",
+      "properties": {
+        "handle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9._-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "roleFilter": {
+          "type": "string",
+          "enum": ["director", "editor", "designer", "writer", "artist"]
+        },
+        "specialtyTags": {
+          "type": "array",
+          "description": "Up to 10 creative specialty tags."
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "joinedDate": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "nathleeVerificationStatus": {
+          "type": "string",
+          "enum": ["nathlee_verified", "pending", "rejected", "unverified"]
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "worksCount": {
+          "type": "number"
+        },
+        "avatarUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "bannerUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "posterVariant": {
+          "type": "string",
+          "enum": ["halftone-pink", "swiss-green", "monograph-noir", "polaroid-amber", "zine-cobalt", "acoustic-sage"]
+        },
+        "monogram": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 3
+        },
+        "isDemo": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "handle",
+        "name",
+        "role",
+        "roleFilter",
+        "specialtyTags",
+        "bio",
+        "location",
+        "joinedDate",
+        "nathleeVerificationStatus",
+        "featured",
+        "worksCount",
+        "posterVariant",
+        "monogram",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CreatorPrivateInfo": {
+      "title": "CreatorPrivateInfo",
+      "description": "Isolated PII document (contact email and internal admin notes) readable and writable only by admins.",
+      "type": "object",
+      "properties": {
+        "contactEmail": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "internalNotes": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["updatedAt"]
+    },
+    "SocialAccount": {
+      "title": "SocialAccount",
+      "description": "Connected external social media account linked to a creator with independent ownership status, platform verification status, and traceable follower statistics.",
+      "type": "object",
+      "properties": {
+        "creatorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "platform": {
+          "type": "string",
+          "enum": ["x", "tiktok", "instagram", "youtube", "facebook", "pinterest", "tumblr"]
+        },
+        "platformAccountId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "username": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "profileUrl": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 500
+        },
+        "followerCount": {
+          "type": "number",
+          "description": "Nullable exact follower/subscriber count. Stored as null when unavailable."
+        },
+        "statsSource": {
+          "type": "string",
+          "enum": ["official_api", "creator_submitted", "admin_maintained", "unavailable"]
+        },
+        "statsSourceLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "platformVerificationStatus": {
+          "type": "string",
+          "enum": ["platform_verified", "unverified", "unknown"]
+        },
+        "ownershipStatus": {
+          "type": "string",
+          "enum": ["verified", "pending_review", "rejected", "unverified"]
+        },
+        "syncStatus": {
+          "type": "string",
+          "enum": ["synced", "credentials_missing", "api_error", "not_supported", "manual"]
+        },
+        "syncMessage": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "lastStatsUpdatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "creatorId",
+        "platform",
+        "platformAccountId",
+        "username",
+        "profileUrl",
+        "statsSource",
+        "statsSourceLabel",
+        "platformVerificationStatus",
+        "ownershipStatus",
+        "syncStatus",
+        "syncMessage",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StatsHistoryEntry": {
+      "title": "StatsHistoryEntry",
+      "description": "Publicly auditable follower statistics update log containing no PII.",
+      "type": "object",
+      "properties": {
+        "creatorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "accountId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "platform": {
+          "type": "string",
+          "enum": ["x", "tiktok", "instagram", "youtube", "facebook", "pinterest", "tumblr"]
+        },
+        "followerCount": {
+          "type": "number"
+        },
+        "previousFollowerCount": {
+          "type": "number"
+        },
+        "statsSource": {
+          "type": "string",
+          "enum": ["official_api", "creator_submitted", "admin_maintained", "unavailable"]
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "recordedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["creatorId", "accountId", "platform", "statsSource", "note", "recordedAt"]
+    },
+    "SocialAccountIndex": {
+      "title": "SocialAccountIndex",
+      "description": "Uniqueness lock mapping a normalized platform account ID to a single creator record to prevent duplicates.",
+      "type": "object",
+      "properties": {
+        "creatorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "accountId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "platform": {
+          "type": "string",
+          "enum": ["x", "tiktok", "instagram", "youtube", "facebook", "pinterest", "tumblr"]
+        },
+        "platformAccountId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "username": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["creatorId", "accountId", "platform", "platformAccountId", "username", "createdAt"]
+    },
+    "VerificationRecord": {
+      "title": "VerificationRecord",
+      "description": "Admin-only audit record for creator identity and social account ownership reviews.",
+      "type": "object",
+      "properties": {
+        "creatorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "accountId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "scope": {
+          "type": "string",
+          "enum": ["creator_identity", "social_ownership", "stats_correction"]
+        },
+        "decision": {
+          "type": "string",
+          "enum": ["nathlee_verified", "verified", "pending", "rejected", "unverified", "updated"]
+        },
+        "reviewerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "evidenceNote": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["creatorId", "scope", "decision", "reviewerUid", "evidenceNote", "createdAt"]
+    },
+    "Creation": {
+      "title": "Creation",
+      "description": "Archived creative work linking out to its original creator platform.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "creatorHandle": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "creatorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "category": {
+          "type": "string",
+          "enum": ["design", "edit", "story", "art", "photo", "merch", "project", "wattpad"]
+        },
+        "categoryLabel": { "type": "string", "maxLength": 40 },
+        "platform": { "type": "string", "maxLength": 60 },
+        "platformUrl": { "type": "string", "maxLength": 500 },
+        "fandom": { "type": "string", "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "savesCount": { "type": "number" },
+        "viewsCount": { "type": "number" },
+        "featured": { "type": "boolean" },
+        "sourceType": { "type": "string", "enum": ["external", "upload", "curated"] },
+        "fanCategory": { "type": "string", "maxLength": 60 },
+        "platformId": { "type": "string", "maxLength": 20 },
+        "externalPostId": { "type": "string", "maxLength": 60 },
+        "externalKey": { "type": "string", "maxLength": 120 },
+        "creatorUsername": { "type": "string", "maxLength": 60 },
+        "creatorDisplayName": { "type": "string", "maxLength": 80 },
+        "creatorAvatarUrl": { "type": "string", "maxLength": 500 },
+        "creatorProfileUrl": { "type": "string", "maxLength": 500 },
+        "mediaUrl": { "type": "string", "maxLength": 500 },
+        "mediaKind": { "type": "string", "enum": ["embed", "image", "video", "text"] },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected", "needs_correction"] },
+        "published": { "type": "boolean" },
+        "curatedByAdmin": { "type": "boolean" },
+        "submittedByUid": { "type": "string", "maxLength": 128 },
+        "submittedByHandle": { "type": "string", "maxLength": 60 },
+        "permissionConfirmed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "creatorHandle",
+        "creatorName",
+        "category",
+        "categoryLabel",
+        "platform",
+        "platformUrl",
+        "fandom",
+        "description",
+        "savesCount",
+        "viewsCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Collection": {
+      "title": "Collection",
+      "description": "Curated anthology grouping archived creations.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "curatorHandle": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 600 },
+        "era": { "type": "string", "maxLength": 60 },
+        "creationIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "curatorHandle", "description", "era", "creationIds", "createdAt"]
+    },
+    "CollabPost": {
+      "title": "CollabPost",
+      "description": "Community collaboration call posted by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "lookingFor": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "authorHandle": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "details": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["lookingFor", "title", "authorHandle", "authorUid", "details", "createdAt"]
+    },
+    "Submission": {
+      "title": "Submission",
+      "description": "Community-submitted creation awaiting admin review.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "creatorHandle": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "category": {
+          "type": "string",
+          "enum": ["design", "edit", "story", "art", "photo", "merch", "project", "wattpad"]
+        },
+        "platform": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "platformUrl": { "type": "string", "minLength": 8, "maxLength": 500 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "submittedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected", "needs_correction"] },
+        "fanCategory": { "type": "string", "maxLength": 60 },
+        "sourceType": { "type": "string", "enum": ["external", "upload", "curated"] },
+        "platformId": { "type": "string", "maxLength": 20 },
+        "externalPostId": { "type": "string", "maxLength": 60 },
+        "externalKey": { "type": "string", "maxLength": 120 },
+        "creatorDisplayName": { "type": "string", "maxLength": 80 },
+        "creatorAvatarUrl": { "type": "string", "maxLength": 500 },
+        "creatorProfileUrl": { "type": "string", "maxLength": 500 },
+        "mediaUrl": { "type": "string", "maxLength": 500 },
+        "mediaKind": { "type": "string", "enum": ["embed", "image", "video", "text"] },
+        "permissionConfirmed": { "type": "boolean" },
+        "submittedByHandle": { "type": "string", "maxLength": 60 },
+        "correctionNote": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "creatorHandle",
+        "category",
+        "platform",
+        "platformUrl",
+        "description",
+        "submittedByUid",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CreatorClaim": {
+      "title": "CreatorClaim",
+      "description": "Creator-submitted profile or social media account ownership request for admin verification.",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "requestedHandle": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "role": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "platform": {
+          "type": "string",
+          "enum": ["x", "tiktok", "instagram", "youtube", "facebook", "pinterest", "tumblr"]
+        },
+        "platformUsername": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "profileUrl": { "type": "string", "minLength": 8, "maxLength": 500 },
+        "evidenceNote": { "type": "string", "maxLength": 600 },
+        "submittedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "displayName",
+        "requestedHandle",
+        "role",
+        "platform",
+        "platformUsername",
+        "profileUrl",
+        "evidenceNote",
+        "submittedByUid",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Document existence grants NATHLEE admin privileges.",
+      "type": "object",
+      "properties": {
+        "role": { "type": "string", "enum": ["admin"] },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["role", "addedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin role grants keyed by Firebase Auth UID."
+    },
+    "/creators/{creatorId}": {
+      "schema": { "$ref": "#/entities/Creator" },
+      "description": "Public creator directory records (no private PII)."
+    },
+    "/creators/{creatorId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/CreatorPrivateInfo" },
+      "description": "Isolated PII (contact emails, internal admin notes). Admin-only access."
+    },
+    "/creators/{creatorId}/socialAccounts/{accountId}": {
+      "schema": { "$ref": "#/entities/SocialAccount" },
+      "description": "Connected social media accounts linked to a creator with verified source tracking."
+    },
+    "/creators/{creatorId}/socialAccounts/{accountId}/statsHistory/{entryId}": {
+      "schema": { "$ref": "#/entities/StatsHistoryEntry" },
+      "description": "Traceable public update history for follower counts (no PII)."
+    },
+    "/socialAccountIndex/{indexKey}": {
+      "schema": { "$ref": "#/entities/SocialAccountIndex" },
+      "description": "Uniqueness index preventing duplicate platform account IDs across creators."
+    },
+    "/verificationRecords/{recordId}": {
+      "schema": { "$ref": "#/entities/VerificationRecord" },
+      "description": "Admin-only audit log for creator identity and ownership reviews."
+    },
+    "/creations/{creationId}": {
+      "schema": { "$ref": "#/entities/Creation" },
+      "description": "Public archive of approved creative works."
+    },
+    "/collections/{collectionId}": {
+      "schema": { "$ref": "#/entities/Collection" },
+      "description": "Public curated collections."
+    },
+    "/collabPosts/{postId}": {
+      "schema": { "$ref": "#/entities/CollabPost" },
+      "description": "Public community collaboration board listings."
+    },
+    "/submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/Submission" },
+      "description": "Community work submissions awaiting admin moderation."
+    },
+    "/creatorClaims/{claimId}": {
+      "schema": { "$ref": "#/entities/CreatorClaim" },
+      "description": "Creator-submitted profile and social ownership verification requests."
+    }
+  }
+}

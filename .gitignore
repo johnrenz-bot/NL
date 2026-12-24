@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Next.js build outputs and caches
+.next/
+.next-verify/
+
+# Temporary files
+.tmp/
+coverage/
+.DS_Store
+*.log
+*.tsbuildinfo
+
+# Environment variables and secrets
+.env*
+!.env.example

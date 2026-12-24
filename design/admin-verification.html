@@ -1,0 +1,286 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin &amp; Verification — NathLee Creative Universe</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c91d56e0606adbae===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#090B0A',
+        'on-background': '#FFFFFF',
+        'surface': '#101310',
+        'on-surface': '#FFFFFF',
+        'surface-charcoal': '#202321',
+        'on-surface-charcoal': '#FFFFFF',
+        'surface-container-low': '#141816',
+        'surface-container': '#1B201D',
+        'surface-container-high': '#252B27',
+        'on-surface-variant': '#A5AAA6',
+        'light-background': '#F7F7F3',
+        'light-on-background': '#171D18',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#171D18',
+        'light-surface-sage': '#E5EBE2',
+        'light-on-surface-sage': '#173D2C',
+        'light-surface-container': '#EFF2ED',
+        'light-on-surface-variant': '#555E56',
+        'light-outline': '#CBD4C8',
+        'light-outline-variant': '#E5EBE2',
+        'light-accent-text': '#9E3E68',
+        'primary': '#173D2C',
+        'on-primary': '#FFFFFF',
+        'emerald': '#20543B',
+        'on-emerald': '#FFFFFF',
+        'secondary': '#789477',
+        'on-secondary': '#090B0A',
+        'accent': '#F3A6C7',
+        'on-accent': '#090B0A',
+        'accent-dusty': '#D986AC',
+        'on-accent-dusty': '#090B0A',
+        'outline': '#343D37',
+        'outline-variant': '#222824',
+        'success': '#20543B',
+        'on-success': '#FFFFFF',
+        'warning': '#D986AC',
+        'on-warning': '#090B0A',
+        'error': '#E57373',
+        'on-error': '#090B0A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '88px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Barlow Condensed"', 'sans-serif'],
+        'headline': ['"Barlow Condensed"', 'sans-serif'],
+        'editorial': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['76px', { lineHeight: '72px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['42px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-md': ['48px', { lineHeight: '48px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-md-mobile': ['30px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'editorial-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '260ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script>
+    (function() {
+      try {
+        var saved = localStorage.getItem('nathlee_theme') || 'dark';
+        var isDark = saved === 'dark' || (saved === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', isDark);
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    html.dark .atmosphere-canvas {
+      background-color: #090B0A;
+      background-image:
+        radial-gradient(ellipse 80% 45% at 15% 10%, rgba(23, 61, 44, 0.50) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 40% at 85% 30%, rgba(32, 84, 59, 0.28) 0%, transparent 60%);
+    }
+    html:not(.dark) .atmosphere-canvas {
+      background-color: #F7F7F3;
+      background-image:
+        radial-gradient(ellipse 80% 45% at 15% 10%, rgba(229, 235, 226, 0.85) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 40% at 85% 30%, rgba(243, 166, 199, 0.14) 0%, transparent 60%);
+    }
+  </style>
+</head>
+<body class="atmosphere-canvas text-light-on-background dark:text-on-background font-body min-h-screen flex flex-col antialiased transition-colors duration-state-change">
+
+  <header class="sticky top-0 z-40 bg-light-surface/85 dark:bg-background/80 backdrop-blur-md border-b border-light-outline-variant dark:border-outline-variant">
+    <div class="max-w-[1280px] mx-auto px-page-margin min-h-16 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <a href="#home" class="flex items-center gap-2 min-w-0">
+          <span class="px-2.5 py-0.5 bg-primary text-on-primary font-display text-headline-md tracking-wider uppercase shrink-0">NATHLEE</span>
+          <span class="font-display text-headline-md text-light-on-surface dark:text-on-surface uppercase truncate">ADMIN &amp; VERIFICATION</span>
+        </a>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <div role="group" aria-label="Theme mode" class="inline-flex items-center rounded-full border border-light-outline dark:border-outline bg-light-surface-container dark:bg-surface-container-low p-0.5">
+          <button type="button" onclick='setTheme("dark")' data-theme-btn="dark" aria-label="Dark mode" class="px-2 py-1 rounded-full font-label text-label-sm transition-colors"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">dark_mode</span></button>
+          <button type="button" onclick='setTheme("light")' data-theme-btn="light" aria-label="Light mode" class="px-2 py-1 rounded-full font-label text-label-sm transition-colors"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">light_mode</span></button>
+          <button type="button" onclick='setTheme("system")' data-theme-btn="system" aria-label="System default theme" class="px-2 py-1 rounded-full font-label text-label-sm transition-colors"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">contrast</span></button>
+        </div>
+        <a href="#home" class="px-3 py-1.5 rounded-full border border-light-outline dark:border-outline font-label text-label-md text-light-on-surface dark:text-on-surface uppercase hover:border-accent whitespace-nowrap">Back to Site</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-[1280px] mx-auto w-full px-page-margin py-section flex flex-col gap-gutter-xl">
+    <!-- Top Summary KPIs -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+      <div class="bg-light-surface dark:bg-surface-charcoal/50 rounded-xl border border-light-outline dark:border-outline p-5">
+        <span class="font-label text-label-sm text-light-on-surface-variant dark:text-on-surface-variant uppercase">TOTAL CREATORS</span>
+        <p class="font-display text-display-md text-light-on-surface dark:text-on-surface mt-1 tabular-nums">184</p>
+      </div>
+      <div class="bg-light-surface dark:bg-surface-charcoal/50 rounded-xl border border-light-outline dark:border-outline p-5">
+        <span class="font-label text-label-sm text-secondary uppercase">NATHLEE VERIFIED</span>
+        <p class="font-display text-display-md text-light-on-surface dark:text-on-surface mt-1 tabular-nums">62</p>
+      </div>
+      <div class="bg-light-surface dark:bg-surface-charcoal/50 rounded-xl border border-light-outline dark:border-outline p-5">
+        <span class="font-label text-label-sm text-light-accent-text dark:text-accent uppercase">VERIFICATION QUEUE</span>
+        <p class="font-display text-display-md text-light-on-surface dark:text-on-surface mt-1 tabular-nums">7</p>
+      </div>
+      <div class="bg-light-surface dark:bg-surface-charcoal/50 rounded-xl border border-light-outline dark:border-outline p-5">
+        <span class="font-label text-label-sm text-light-on-surface-variant dark:text-on-surface-variant uppercase">PENDING SUBMISSIONS</span>
+        <p class="font-display text-display-md text-light-on-surface dark:text-on-surface mt-1 tabular-nums">14</p>
+      </div>
+    </section>
+
+    <!-- Creator Verification & Follower Records Table -->
+    <section class="bg-light-surface dark:bg-surface-charcoal/50 rounded-xl border border-light-outline dark:border-outline overflow-hidden">
+      <div class="p-6 border-b border-light-outline-variant dark:border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 class="font-display text-headline-lg text-light-on-surface dark:text-on-surface uppercase">CREATOR &amp; VERIFICATION MANAGEMENT</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-on-surface-variant mt-0.5">
+            Review account ownership, update admin-verified follower records, and toggle featured creator status.
+          </p>
+        </div>
+        <button type="button" class="px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md uppercase hover:bg-emerald transition-colors">Add Creator Record</button>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-light-outline-variant dark:border-outline-variant font-label text-label-sm text-light-on-surface-variant dark:text-on-surface-variant uppercase">
+              <th class="py-3.5 px-6">Creator</th>
+              <th class="py-3.5 px-4">Primary Platform</th>
+              <th class="py-3.5 px-4">Recorded Followers</th>
+              <th class="py-3.5 px-4">Verification</th>
+              <th class="py-3.5 px-4">Featured</th>
+              <th class="py-3.5 px-6 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-light-outline-variant dark:divide-outline-variant font-body text-body-md">
+            <tr>
+              <td class="py-4 px-6">
+                <p class="font-title text-title-md text-light-on-surface dark:text-on-surface">John Renz (@johnrenz)</p>
+                <p class="font-label text-label-sm text-light-on-surface-variant dark:text-on-surface-variant">Creative Director · Editor</p>
+              </td>
+              <td class="py-4 px-4 text-light-on-surface-variant dark:text-on-surface-variant">X / TikTok / IG / YT</td>
+              <td class="py-4 px-4 tabular-nums text-light-on-surface dark:text-on-surface">125K (X) · Dec 20</td>
+              <td class="py-4 px-4">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm uppercase">NathLee Verified</span>
+              </td>
+              <td class="py-4 px-4 text-light-accent-text dark:text-accent font-label text-label-sm uppercase">Featured</td>
+              <td class="py-4 px-6 text-right">
+                <button type="button" class="px-3 py-1 rounded-full border border-light-outline dark:border-outline font-label text-label-sm uppercase hover:border-accent">Edit Record</button>
+              </td>
+            </tr>
+            <tr>
+              <td class="py-4 px-6">
+                <p class="font-title text-title-md text-light-on-surface dark:text-on-surface">Tala Mendoza (@tala_type)</p>
+                <p class="font-label text-label-sm text-light-on-surface-variant dark:text-on-surface-variant">Graphic Designer</p>
+              </td>
+              <td class="py-4 px-4 text-light-on-surface-variant dark:text-on-surface-variant">X / Behance</td>
+              <td class="py-4 px-4 tabular-nums text-light-on-surface dark:text-on-surface">38.2K (X) · Dec 19</td>
+              <td class="py-4 px-4">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm uppercase">NathLee Verified</span>
+              </td>
+              <td class="py-4 px-4 text-light-accent-text dark:text-accent font-label text-label-sm uppercase">Featured</td>
+              <td class="py-4 px-6 text-right">
+                <button type="button" class="px-3 py-1 rounded-full border border-light-outline dark:border-outline font-label text-label-sm uppercase hover:border-accent">Edit Record</button>
+              </td>
+            </tr>
+            <tr>
+              <td class="py-4 px-6">
+                <p class="font-title text-title-md text-light-on-surface dark:text-on-surface">Haru Velasco (@haru_brushes)</p>
+                <p class="font-label text-label-sm text-light-on-surface-variant dark:text-on-surface-variant">Digital Artist</p>
+              </td>
+              <td class="py-4 px-4 text-light-on-surface-variant dark:text-on-surface-variant">X / Instagram</td>
+              <td class="py-4 px-4 text-light-on-surface-variant dark:text-on-surface-variant">Not available</td>
+              <td class="py-4 px-4">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container dark:bg-surface-container-high border border-light-outline dark:border-outline text-light-on-surface-variant dark:text-on-surface-variant font-label text-label-sm uppercase">Unverified</span>
+              </td>
+              <td class="py-4 px-4 text-light-on-surface-variant dark:text-on-surface-variant font-label text-label-sm uppercase">Standard</td>
+              <td class="py-4 px-6 text-right">
+                <button type="button" class="px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm uppercase hover:bg-emerald">Review Proof</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function applyThemeButtons(mode) {
+      document.querySelectorAll('[data-theme-btn]').forEach(function(btn) {
+        var active = btn.getAttribute('data-theme-btn') === mode;
+        btn.className = active
+          ? 'px-2 py-1 rounded-full font-label text-label-sm bg-primary text-on-primary transition-colors'
+          : 'px-2 py-1 rounded-full font-label text-label-sm text-light-on-surface-variant dark:text-on-surface-variant hover:text-light-on-surface dark:hover:text-on-surface transition-colors';
+      });
+    }
+    function setTheme(mode) {
+      try { localStorage.setItem('nathlee_theme', mode); } catch (e) {}
+      var isDark = mode === 'dark' || (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('dark', isDark);
+      applyThemeButtons(mode);
+    }
+    (function() {
+      var saved = 'dark';
+      try { saved = localStorage.getItem('nathlee_theme') || 'dark'; } catch (e) {}
+      applyThemeButtons(saved);
+    })();
+  </script>
+
+
+</body></html>
